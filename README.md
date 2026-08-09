@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-**状态：R2 首章策略重选已完成；王祯木活字候选只获准进入 G2-E 证据契约，当前仍没有获准进入 G3 的首个可玩章节。**
+**状态：G2-E 王祯木活字证据契约已失败关闭；当前仍没有获准进入 G3 的首个可玩章节。**
 
 本工作区目前只用于确定产品目标、历史完整性规则、章节结构和首个可玩垂直切片的历史证据。当前不包含游戏引擎项目、程序代码、外部数据、模型、音频、图片或市场资源。
 
@@ -14,7 +14,7 @@
 
 [G2-D 证据契约](docs/research/chapter-d-liye-evidence-contract-v0.1-cn.md)确认：8-1511 主干释文稳定，8-0645 能与其构成高置信程序链，史料也能支持“收/启—上/送”两个线性步骤；但缺失的附件、字段和判定规则无法支撑两个有内容、有不同历史后果的玩家选择。候选 D 因此由 [D-009](docs/governance/decision-log-cn.md) 失败关闭，并与都江堰一样保留为档案/研究线。
 
-[R2 首章策略重选 v1](docs/research/r2-first-chapter-strategy-v1-cn.md)已正式分离 **60–90 秒档案教程** 与 **3–5 分钟可玩历史章节**。都江堰与里耶可回访，但教程的线性证据操作不计为历史选择。三个新候选中，徐光启天津稻作与唐英《陶冶图说》均因双选择或具体事件边界不足失败；元大德二年旌德县王祯木活字以 4.4/5 窄通过。该结果只开启 `G2-E 王祯木活字证据契约`：必须继续验证两项技术比较能否成为王祯权限内、非“选正确答案”的历史选择，未通过不得进入 G3。
+[R2 首章策略重选 v1](docs/research/r2-first-chapter-strategy-v1-cn.md)已正式分离 **60–90 秒档案教程** 与 **3–5 分钟可玩历史章节**。都江堰与里耶可回访，但教程的线性证据操作不计为历史选择。王祯木活字曾以 4.4/5 窄通过研究准入，随后[G2-E 证据契约](docs/research/chapter-e-wang-zhen-evidence-contract-v0.1-cn.md)确认：原文、版本、工序和试印总结果可以核对，但木/锡、人工/转轮都是单向优选，其余方案只是互补或规定工序，不能形成两项具有真实权衡和独立历史后果的选择。候选 E 因此由 [D-011](docs/governance/decision-log-cn.md) 失败关闭，不生成 G3 前置场景契约，并保留为技术档案/研究线。
 
 ## 设计文档
 
@@ -28,6 +28,7 @@
 - [首个可玩章节可证性重选 v1](docs/research/first-playable-chapter-reselection-v1-cn.md)
 - [候选 D 里耶文书 G2-D 证据契约 v0.1](docs/research/chapter-d-liye-evidence-contract-v0.1-cn.md)
 - [R2 首章策略重选 v1](docs/research/r2-first-chapter-strategy-v1-cn.md)
+- [候选 E 王祯木活字 G2-E 证据契约 v0.1](docs/research/chapter-e-wang-zhen-evidence-contract-v0.1-cn.md)
 
 ## 项目治理
 
