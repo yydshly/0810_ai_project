@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-**状态：G2-E 王祯木活字证据契约已失败关闭；当前仍没有获准进入 G3 的首个可玩章节。**
+**状态：R3 历史互动真实性模型已完成；王祯《字在轮上》成为首份 3–5 分钟纸面互动切片候选，尚未获准实现。**
 
 本工作区目前只用于确定产品目标、历史完整性规则、章节结构和首个可玩垂直切片的历史证据。当前不包含游戏引擎项目、程序代码、外部数据、模型、音频、图片或市场资源。
 
@@ -15,6 +15,8 @@
 [G2-D 证据契约](docs/research/chapter-d-liye-evidence-contract-v0.1-cn.md)确认：8-1511 主干释文稳定，8-0645 能与其构成高置信程序链，史料也能支持“收/启—上/送”两个线性步骤；但缺失的附件、字段和判定规则无法支撑两个有内容、有不同历史后果的玩家选择。候选 D 因此由 [D-009](docs/governance/decision-log-cn.md) 失败关闭，并与都江堰一样保留为档案/研究线。
 
 [R2 首章策略重选 v1](docs/research/r2-first-chapter-strategy-v1-cn.md)已正式分离 **60–90 秒档案教程** 与 **3–5 分钟可玩历史章节**。都江堰与里耶可回访，但教程的线性证据操作不计为历史选择。王祯木活字曾以 4.4/5 窄通过研究准入，随后[G2-E 证据契约](docs/research/chapter-e-wang-zhen-evidence-contract-v0.1-cn.md)确认：原文、版本、工序和试印总结果可以核对，但木/锡、人工/转轮都是单向优选，其余方案只是互补或规定工序，不能形成两项具有真实权衡和独立历史后果的选择。候选 E 因此由 [D-011](docs/governance/decision-log-cn.md) 失败关闭，不生成 G3 前置场景契约，并保留为技术档案/研究线。
+
+[D-012](docs/governance/decision-log-cn.md)随后重校产品真实性模型：A 固定史实与 B 史实约束保持可引用、不可改写；玩家选择只在持续标明“非史实记载”的 C 假设推演层运行；时间、空间和人物表现属于 D 抽象层，不得冒充复原。G2-E 的史料结论没有被推翻，但王祯情境可以在新模型下成为[《字在轮上》纸面互动切片候选](docs/research/chapter-e-wang-zhen-interaction-contract-v0.1-cn.md)。下一门禁仅为 `G3-P 纸面互动验收`，不包含引擎、代码、资产或下载。
 
 ## 设计文档
 
@@ -29,10 +31,12 @@
 - [候选 D 里耶文书 G2-D 证据契约 v0.1](docs/research/chapter-d-liye-evidence-contract-v0.1-cn.md)
 - [R2 首章策略重选 v1](docs/research/r2-first-chapter-strategy-v1-cn.md)
 - [候选 E 王祯木活字 G2-E 证据契约 v0.1](docs/research/chapter-e-wang-zhen-evidence-contract-v0.1-cn.md)
+- [王祯《字在轮上》互动切片契约 v0.1](docs/research/chapter-e-wang-zhen-interaction-contract-v0.1-cn.md)
 
 ## 项目治理
 
 - [项目章程](docs/governance/project-charter-cn.md)
+- [历史互动真实性模型 v0.1](docs/governance/historical-interaction-truth-model-v0.1-cn.md)
 - [决策日志与初始决定](docs/governance/decision-log-cn.md)
 - [门禁路线图](docs/governance/roadmap-cn.md)
 - [Git 工作流政策](docs/governance/git-workflow-cn.md)
@@ -43,6 +47,6 @@
 
 - 以民生、环境、生产、制度与社会协作为核心，不设计军事玩法。
 - AI 用于人物反应、叙事组织和系统解释，不拥有修改固定史实的权限。
-- 明确区分已证实史实、学术争议、合理推演和纯玩法抽象。
+- 明确区分 A 固定史实、B 史实约束、C 假设推演和 D 叙事/美术抽象；C/D 永不回写史实。
 - 玩家影响地方过程、关系和个人结果，不凭单次选择改写朝代兴亡或重大历史结局。
 - 每章都要能通过地图与档案回看来源、选择、后果和未确定性。
