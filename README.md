@@ -4,7 +4,7 @@
 
 ## 当前阶段
 
-**状态：R3 历史互动真实性模型已完成；王祯《字在轮上》成为首份 3–5 分钟纸面互动切片候选，尚未获准实现。**
+**状态：G3-P 进行中；王祯《字在轮上》3–5 分钟文字/流程原型已可交付试玩，独立验收尚未完成。**
 
 本工作区目前只用于确定产品目标、历史完整性规则、章节结构和首个可玩垂直切片的历史证据。当前不包含游戏引擎项目、程序代码、外部数据、模型、音频、图片或市场资源。
 
@@ -16,7 +16,7 @@
 
 [R2 首章策略重选 v1](docs/research/r2-first-chapter-strategy-v1-cn.md)已正式分离 **60–90 秒档案教程** 与 **3–5 分钟可玩历史章节**。都江堰与里耶可回访，但教程的线性证据操作不计为历史选择。王祯木活字曾以 4.4/5 窄通过研究准入，随后[G2-E 证据契约](docs/research/chapter-e-wang-zhen-evidence-contract-v0.1-cn.md)确认：原文、版本、工序和试印总结果可以核对，但木/锡、人工/转轮都是单向优选，其余方案只是互补或规定工序，不能形成两项具有真实权衡和独立历史后果的选择。候选 E 因此由 [D-011](docs/governance/decision-log-cn.md) 失败关闭，不生成 G3 前置场景契约，并保留为技术档案/研究线。
 
-[D-012](docs/governance/decision-log-cn.md)随后重校产品真实性模型：A 固定史实与 B 史实约束保持可引用、不可改写；玩家选择只在持续标明“非史实记载”的 C 假设推演层运行；时间、空间和人物表现属于 D 抽象层，不得冒充复原。G2-E 的史料结论没有被推翻，但王祯情境可以在新模型下成为[《字在轮上》纸面互动切片候选](docs/research/chapter-e-wang-zhen-interaction-contract-v0.1-cn.md)。下一门禁仅为 `G3-P 纸面互动验收`，不包含引擎、代码、资产或下载。
+[D-012](docs/governance/decision-log-cn.md)随后重校产品真实性模型：A 固定史实与 B 史实约束保持可引用、不可改写；玩家选择只在持续标明“非史实记载”的 C 假设推演层运行；时间、空间和人物表现属于 D 抽象层，不得冒充复原。G2-E 的史料结论没有被推翻，但王祯情境可以在新模型下成为[《字在轮上》纸面互动切片候选](docs/research/chapter-e-wang-zhen-interaction-contract-v0.1-cn.md)。目前已经形成[可由他人逐步执行的 G3-P 纸面原型](docs/prototypes/chapter-e-wang-zhen-paper-prototype-v0.1-cn.md)，含两条必测路径、固定收束、AI 边界、会话回放和验收表；双人复算与五人理解测试完成前仍不算通过，也不包含引擎、代码、资产或下载。
 
 ## 设计文档
 
@@ -32,6 +32,7 @@
 - [R2 首章策略重选 v1](docs/research/r2-first-chapter-strategy-v1-cn.md)
 - [候选 E 王祯木活字 G2-E 证据契约 v0.1](docs/research/chapter-e-wang-zhen-evidence-contract-v0.1-cn.md)
 - [王祯《字在轮上》互动切片契约 v0.1](docs/research/chapter-e-wang-zhen-interaction-contract-v0.1-cn.md)
+- [王祯《字在轮上》G3-P 纸面互动原型 v0.1](docs/prototypes/chapter-e-wang-zhen-paper-prototype-v0.1-cn.md)
 
 ## 项目治理
 
