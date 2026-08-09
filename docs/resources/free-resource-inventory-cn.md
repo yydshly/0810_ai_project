@@ -28,6 +28,10 @@ G2 当前任务是核定历史事实、争议、地方范围和人物信息边�
 | REF-002 | [《晚清都江堰大修事件及其论争探赜》](https://zhwl.cbpt.cnki.net/portal/journal/portal/client/paper/802711a496ec5efc0d46bcf1bf1f0d03) | 2018；访问于 2026-08-10 | 版权保留/未标开放许可 | 工期、角色线索、经费与争议研究 | 否 | N/A / N/A | research-only |
 | REF-003 | [《四川省志·都江堰志》介绍](https://scdfz.sc.gov.cn/scfzg/zssjk/scsz/dylsz18401985/content_3637) | 页面访问于 2026-08-10 | 未标开放许可 | 地方志与管理制度研究入口 | 否/未获授权 | N/A / N/A | research-only |
 | REF-004 | [《皇朝经世文续编》都江堰堤工材料](https://ctext.org/wiki.pl?chapter=960470&if=gb&remap=gb) | 晚清古籍；页面访问于 2026-08-10 | 古籍原文公版；数字化页面许可待核 | 原始争议材料定位 | 条件不明 | N/A / N/A | research-only |
+| REF-005 | [《四川省志·水利志》相关章节（官方数字方志 PDF）](https://www.scdfz.org.cn/upload/main/contentmanage/article/file/201702082128595413.pdf) | 官方数字文献；链接核查于 2026-08-10，直链访问不稳定 | 未标开放许可 | 渠首工程节点、初期官员与工役线索交叉核对 | 否/未获授权 | N/A / N/A | research-only；未下载 |
+| REF-006 | [《都江堰志》人物篇相关章节（官方数字方志 PDF）](https://www.scsqw.cn/Upload/main/ContentManage/Article/File/201701102114205869.pdf) | 官方数字文献；链接核查于 2026-08-10，直链访问不稳定 | 未标开放许可 | 丁宝桢条目、渠首节点和参与者回顾 | 否/未获授权 | N/A / N/A | research-only；未下载 |
+| REF-007 | [光绪《增修灌县志·艺文志》数字文本](https://www.shidianguji.com/book/7500938707109675018/chapter/1lgzdk1t6rv3i) | 清代地方志；页面核查于 2026-08-10 | 古籍原文公版；数字化页面许可待核 | 初修/续修人员分期线索 | 条件不明 | N/A / N/A | research-only；未下载 |
+| REF-008 | [《丁文诚公奏稿》卷十八数字文本](https://ctext.org/wiki.pl?chapter=965942&if=gb&remap=gb) | 晚清奏稿；页面核查于 2026-08-10 | 古籍原文公版；数字化页面许可待核 | 鱼嘴、分水与地方呈文的原始材料定位 | 条件不明 | N/A / N/A | research-only；未下载 |
 
 这些来源只用于事实核对和引用，不会把 PDF、页面图片或长篇全文装入产品。
 
