@@ -54,4 +54,4 @@
 
 晚清 1877–1878 年都江堰大修已由 [D-007](decision-log-cn.md) 失败关闭为可玩章节并保留为档案/研究线。[D-009](decision-log-cn.md) 随后确认里耶县廷文书只能支持“接收/启开—上呈/行送”两个线性步骤，同样失败关闭。[D-010](decision-log-cn.md) 已把 60–90 秒档案教程与 3–5 分钟可玩历史章节正式分离，并完成新一轮候选评分。
 
-`G2-E 王祯木活字证据契约` 已由 [D-011](decision-log-cn.md) 失败关闭：材料没有记录真实双分支。[D-012](decision-log-cn.md) 随后采用 A/B/C/D [历史互动真实性模型](historical-interaction-truth-model-v0.1-cn.md)，允许把符合史实约束但未宣称真实发生的选择放入 C 层假设推演。当前唯一有效工作是执行[《字在轮上》G3-P 纸面互动原型](../prototypes/chapter-e-wang-zhen-paper-prototype-v0.1-cn.md)中的双人规则复算、五人事实混淆、AI 越界和节拍测试；通过并另立实现决定前，不能创建代码、引擎工程、资产或历史场景。
+`G2-E 王祯木活字证据契约` 已由 [D-011](decision-log-cn.md) 失败关闭：材料没有记录真实双分支。[D-012](decision-log-cn.md) 随后采用 A/B/C/D [历史互动真实性模型](historical-interaction-truth-model-v0.1-cn.md)。[D-013](decision-log-cn.md)仅允许用[零依赖本地试玩台](../../prototypes/wang-zhen-g3p/README.md)执行 G3-P 双人规则复算、五人事实混淆、AI 越界和节拍测试；通过并另立实现决定前，不能创建引擎工程、正式章节代码、资产或历史场景。

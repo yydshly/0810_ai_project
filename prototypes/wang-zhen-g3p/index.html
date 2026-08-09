@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data: blob:; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    >
+    <title>《字在轮上》G3-P 本地试玩台</title>
+    <meta
+      name="description"
+      content="《山河志》王祯木活字 G3-P 零依赖本地纸面流程试玩台。"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#experience">跳到当前步骤</a>
+
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">山河</span>
+        <div>
+          <p class="eyebrow">山河档案 · 实验记录</p>
+          <p class="brand-title">《字在轮上》</p>
+        </div>
+      </div>
+      <div class="gate-badge" aria-label="当前门禁状态">
+        <span class="status-dot" aria-hidden="true"></span>
+        G3-P 测试中
+      </div>
+    </header>
+
+    <div class="global-warning" role="status">
+      <strong>非史实重演</strong>
+      <span>本试玩台尚未通过五人测试；任何分支都不能说明王祯实际这样选择过。</span>
+    </div>
+
+    <main class="app-shell">
+      <aside class="rail" aria-label="试玩进度与依据">
+        <section class="rail-card session-card" aria-labelledby="session-title">
+          <p class="rail-kicker">匿名会话</p>
+          <h2 id="session-title">本地试玩记录</h2>
+          <dl class="session-meta">
+            <div>
+              <dt>会话编号</dt>
+              <dd id="run-id">准备中</dd>
+            </div>
+            <div>
+              <dt>场景输入</dt>
+              <dd id="input-status">已锁定 · 待揭示</dd>
+            </div>
+            <div>
+              <dt>数据范围</dt>
+              <dd>仅本次匿名选择</dd>
+            </div>
+          </dl>
+        </section>
+
+        <nav class="rail-card progress-card" aria-label="P00 到 P10 进度">
+          <div class="progress-heading">
+            <span>流程</span>
+            <span id="progress-count">P00 / P10</span>
+          </div>
+          <ol id="progress-list" class="progress-list"></ol>
+        </nav>
+
+        <section class="rail-card legend-card" aria-labelledby="legend-title">
+          <p class="rail-kicker">真实性标识</p>
+          <h2 id="legend-title">四层同时可见</h2>
+          <ul class="legend-list">
+            <li><span class="layer-tag layer-a">A</span><span>固定史实</span></li>
+            <li><span class="layer-tag layer-b">B</span><span>史实约束</span></li>
+            <li><span class="layer-tag layer-c">C</span><span>假设推演</span></li>
+            <li><span class="layer-tag layer-d">D</span><span>抽象表现</span></li>
+          </ul>
+          <p class="legend-note">颜色只用于辅助；文字标签不可隐藏。</p>
+        </section>
+
+        <section class="rail-card source-card" aria-labelledby="source-title">
+          <p class="rail-kicker">可追溯依据</p>
+          <h2 id="source-title">本地文档</h2>
+          <ul>
+            <li>
+              <a href="../../docs/prototypes/chapter-e-wang-zhen-paper-prototype-v0.1-cn.md">
+                G3-P 纸面原型
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/research/chapter-e-wang-zhen-interaction-contract-v0.1-cn.md">
+                互动切片契约
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/governance/historical-interaction-truth-model-v0.1-cn.md">
+                四层真实性模型
+              </a>
+            </li>
+            <li>
+              <a href="../../docs/research/chapter-e-wang-zhen-evidence-contract-v0.1-cn.md">
+                G2-E 史实边界
+              </a>
+            </li>
+          </ul>
+        </section>
+      </aside>
+
+      <section id="experience" class="experience" aria-label="当前试玩步骤">
+        <div id="simulation-notice" class="simulation-notice" hidden>
+          <span class="layer-tag layer-c">C</span>
+          <div>
+            <strong>假设推演 · 非史实记载</strong>
+            <span>以下选择只改变本次模型状态，不改变固定史实。</span>
+          </div>
+        </div>
+
+        <div id="screen" class="screen" tabindex="-1" aria-live="polite">
+          <div class="loading-card">
+            <span class="loading-line"></span>
+            <span class="loading-line short"></span>
+            <p>正在装载本地固定模板……</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>WZ-WEB-0.1 · 零依赖 · 本地运行 · 不收集姓名或联系方式</p>
+      <p>本工具是 G3-P 测试台，不是历史复原、研究结论或公开发布版本。</p>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <div class="noscript-message">
+        此本地试玩台需要浏览器启用 JavaScript 才能执行规则结算；它不会联网或下载依赖。
+      </div>
+    </noscript>
+
+    <script src="model.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
