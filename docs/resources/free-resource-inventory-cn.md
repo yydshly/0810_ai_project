@@ -10,7 +10,7 @@
 
 ## 1. 最小需求判断
 
-G2 当前任务是核定历史事实、争议、地方范围和人物信息边界。完成这些工作只需要可引用的网页、论文书目信息和馆藏目录，不需要把二进制资料或制作素材下载到本地。
+当前任务是完成首章可证性重选并为 G2-D 建立研究入口。完成这些工作只需要可引用的网页、论文书目信息和馆藏目录，不需要把二进制资料或制作素材下载到本地。
 
 因此本里程碑：
 
@@ -32,6 +32,10 @@ G2 当前任务是核定历史事实、争议、地方范围和人物信息边�
 | REF-006 | [《都江堰志》人物篇相关章节（官方数字方志 PDF）](https://www.scsqw.cn/Upload/main/ContentManage/Article/File/201701102114205869.pdf) | 官方数字文献；链接核查于 2026-08-10，直链访问不稳定 | 未标开放许可 | 丁宝桢条目、渠首节点和参与者回顾 | 否/未获授权 | N/A / N/A | research-only；未下载 |
 | REF-007 | [光绪《增修灌县志·艺文志》数字文本](https://www.shidianguji.com/book/7500938707109675018/chapter/1lgzdk1t6rv3i) | 清代地方志；页面核查于 2026-08-10 | 古籍原文公版；数字化页面许可待核 | 初修/续修人员分期线索 | 条件不明 | N/A / N/A | research-only；未下载 |
 | REF-008 | [《丁文诚公奏稿》卷十八数字文本](https://ctext.org/wiki.pl?chapter=965942&if=gb&remap=gb) | 晚清奏稿；页面核查于 2026-08-10 | 古籍原文公版；数字化页面许可待核 | 鱼嘴、分水与地方呈文的原始材料定位 | 条件不明 | N/A / N/A | research-only；未下载 |
+| REF-009 | [国家档案局：《里耶秦简》名录申报书](https://www.saac.gov.cn/mowcn/cn/6sbs/202512/2ff404ba00dc424ba385e7e754fa890d.shtml) | 页面访问于 2026-08-10 | 未标开放许可 | 出土地点、时段、档案性质与馆藏信息 | 否/未获授权 | N/A / N/A | research-only；未下载 |
+| REF-010 | [凌文超：《黄盖治县：从吴简看〈吴书〉中的县政》](https://www11.ihp.sinica.edu.tw/storage/w2_file/4534mqqmFAx.pdf) | 2020；页面核查于 2026-08-10 | 学术论文版权保留 | 8-1511 释文定位与秦代县廷文书关系 | 否 | N/A / N/A | research-only；未下载 |
+| REF-011 | [刘自稳：《秦代地方行政文书的形态——以里耶秦简为中心》](https://lhpqk.sdu.edu.cn/CN/Y2022/V0/I5/59) | 2022；页面访问于 2026-08-10 | 未标开放再分发许可 | 单独简、组合文书和存档形态 | 否/未获授权 | N/A / N/A | research-only；未下载 |
+| MEDIA-002 | [Wikimedia Commons：里耶秦简邮书封检照片](https://commons.wikimedia.org/wiki/File:Liye_Qing_Slips,_containing_%22A_set_of_envelopes_were_delivered_from_Dongting_Commandery_to_Qianling_county%22.jpg) | 文件页核查于 2026-08-10 | CC BY 4.0；须署名、链接许可并标记修改 | 简牍/封检视觉参考；不得冒充 8-1511 原件 | yes | N/A / N/A | compatible candidate；未下载 |
 
 这些来源只用于事实核对和引用，不会把 PDF、页面图片或长篇全文装入产品。
 

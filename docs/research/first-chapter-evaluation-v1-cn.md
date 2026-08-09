@@ -1,8 +1,10 @@
 # 首章候选同口径评估 v1
 
-状态：已评估，结果由 [D-005](../governance/decision-log-cn.md) 接受
+状态：历史评估基线；D-005 的首个可玩章节位次已由 [D-008](../governance/decision-log-cn.md) 取代，完整结论保留
 
 评估日期：2026-08-10
+
+后续重选见[首个可玩章节可证性重选 v1](first-playable-chapter-reselection-v1-cn.md)。
 
 ## 1. 评估目标与方法
 
