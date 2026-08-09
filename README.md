@@ -8,6 +8,8 @@
 
 本工作区目前用于产品目标、历史完整性、章节证据与 G3-P 测试工具。当前仅新增一套不联网、无外部依赖的静态 HTML/CSS/JS 试玩台；不包含游戏引擎、外部数据、生成模型、音频、图片或市场资源。
 
+等待真人测试期间，[D-014](docs/governance/decision-log-cn.md)只批准了《字在轮上》的视觉生产预备：统一视觉方向、最小资产上限、A/B/C/D 视觉语法、AI 提示词、许可与未来 2D→3D→Blender→Unity 门禁已经文档化。当前仍未生成或下载任何视觉资产，也未创建引擎或三维工程；这项旁路准备不改变 G3-P 的待验收状态。
+
 当前已将现代档案整理者、具体历史人物视角、地图—现场—档案循环和事实/选择边界整理为可评审的故事圣经 v0.1；这项叙事基线不构成首章选择，也不推进实现阶段。
 
 晚清 1877–1878 年都江堰大修因 P0 缺口未能进入可玩制作，现完整保留为《山河志》档案/研究线。首个可玩章节的证据研究优先位曾由 [D-008](docs/governance/decision-log-cn.md) 改选为：**秦始皇二十九年迁陵县廷令史感处理“水火败亡者课”一牒**。
@@ -38,6 +40,9 @@
 - [候选 E 王祯木活字 G2-E 证据契约 v0.1](docs/research/chapter-e-wang-zhen-evidence-contract-v0.1-cn.md)
 - [王祯《字在轮上》互动切片契约 v0.1](docs/research/chapter-e-wang-zhen-interaction-contract-v0.1-cn.md)
 - [王祯《字在轮上》G3-P 纸面互动原型 v0.1](docs/prototypes/chapter-e-wang-zhen-paper-prototype-v0.1-cn.md)
+- [《字在轮上》视觉方向与 AI 资产工作流规范 v0.1](docs/visual/chapter-e-visual-direction-and-asset-workflow-v0.1-cn.md)
+- [《字在轮上》AI 视觉提示词库 v0.1](docs/visual/chapter-e-ai-visual-prompt-library-v0.1-cn.md)
+- [《字在轮上》视觉生产与 AI 资产工作流 v0.1](docs/production/chapter-e-visual-production-spec-v0.1-cn.md)
 
 ## 项目治理
 

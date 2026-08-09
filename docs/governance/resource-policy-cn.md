@@ -23,6 +23,7 @@ sources\      原始研究资料或数据
 assets\       经许可筛选的制作候选素材
 tools\        项目专用且许可明确的外部工具
 licenses\     许可文本、来源页面快照或使用说明
+manifests\    小型来源链、校验和、转换和审核记录
 derived\      可复建的转换结果
 quarantine\   来源或许可尚未确认、禁止使用的内容
 ```
@@ -77,6 +78,10 @@ quarantine\   来源或许可尚未确认、禁止使用的内容
 | accessed_at | 实际获取日期 |
 | license | 许可名称与链接 |
 | commercial_redistribution | yes / conditional / no / unknown |
+| modification | yes / conditional / no / unknown |
+| ai_conditioning_input | yes / conditional / no / unknown；与普通展示权分开判断 |
+| model_training_or_finetuning | yes / conditional / no / unknown；当前默认禁止 |
+| third_party_rights | none-found / present / unknown |
 | intended_use | 研究、地图参考、制作素材、工具等 |
 | local_path | 资源根目录内的相对路径 |
 | size | 字节数或可读大小 |
@@ -89,6 +94,9 @@ quarantine\   来源或许可尚未确认、禁止使用的内容
 ## 7. 使用与提交规则
 
 - AI 不得根据许可不明的图片、地图或文本批量生成可替代原作的资产。
+- R 级研究引用不得作为图生图、结构控制、风格参考、训练或微调输入；只能把经证据审查后的事实边界写入 A/B 文档。
+- 免费访问、产品展示、修改、再分发、上传为 AI 条件输入和模型训练是不同使用通道，必须分别获准。
+- 隔离区内容不得进入 AI、Blender、Unity、试玩台、截图或产品；只能做元数据、哈希、安全和许可检查。
 - 研究来源的事实陈述必须回到证据表，注明适用时间、地域与不确定性。
 - 现代地图/遥感只能作为空间参考，不能自动成为晚清历史地图。
 - 署名、许可文本和 NOTICE 必须与使用资源一起进入最终构建流程。
@@ -97,4 +105,4 @@ quarantine\   来源或许可尚未确认、禁止使用的内容
 
 ## 8. 当前阶段结论
 
-R2 的当前最小需求仍是来源引用、候选预检与证据缺口管理，不需要二进制地图、图片、音频、模型、字体或工具。因此本阶段资源下载量为 **0**；只维护目录、政策和[免费资源清单](../resources/free-resource-inventory-cn.md)。
+当前处于 G3-P 真人验收等待期，并已完成 [D-014](decision-log-cn.md)批准的[视觉生产预备规范](../visual/chapter-e-visual-direction-and-asset-workflow-v0.1-cn.md)。本阶段只需要文档、提示词、目录和授权模板，不需要二进制地图、图片、音频、模型、字体或工具。因此资源下载、安装和生成量均为 **0**；`VG-1` 及以后必须等待单独决定，只维护本政策和[免费资源清单](../resources/free-resource-inventory-cn.md)。
