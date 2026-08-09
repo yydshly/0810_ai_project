@@ -21,6 +21,7 @@
 - [章节模板与长线主题](docs/chapter-system-cn.md)
 - [首个垂直切片决策框架](docs/vertical-slice-decision-cn.md)
 - [首章候选同口径评估 v1](docs/research/first-chapter-evaluation-v1-cn.md)
+- [第一章历史证据表 v0.1](docs/research/chapter-01-evidence-table-v0.1-cn.md)
 
 ## 项目治理
 
@@ -28,6 +29,8 @@
 - [决策日志与初始决定](docs/governance/decision-log-cn.md)
 - [门禁路线图](docs/governance/roadmap-cn.md)
 - [Git 工作流政策](docs/governance/git-workflow-cn.md)
+- [外部资源政策](docs/governance/resource-policy-cn.md)
+- [第一章免费资源清单](docs/resources/free-resource-inventory-cn.md)
 
 ## 设计边界
 
