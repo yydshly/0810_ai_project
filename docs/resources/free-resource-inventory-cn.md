@@ -1,6 +1,6 @@
 # 首章研究免费资源清单 v0.1
 
-状态：候选登记；当前无下载
+状态：候选登记；外部下载为 0，项目内 AI 生成 D 层资产为 1
 
 更新日期：2026-08-10
 
@@ -10,14 +10,15 @@
 
 ## 1. 最小需求判断
 
-当前任务已进入 G3-P，并完成《字在轮上》的纸面原型与零依赖本地试玩台。[视觉方向与 AI 资产工作流规范](../visual/chapter-e-visual-direction-and-asset-workflow-v0.1-cn.md)和[提示词库](../visual/chapter-e-ai-visual-prompt-library-v0.1-cn.md)也已冻结，但它们只完成 `VG-0` 文档预备，不批准生成或下载。试玩台继续只使用仓库内的 HTML/CSS/JS、已核定史实边界、抽象状态和固定文案。
+当前任务已进入 G3-P，并形成《字在轮上》V0.2 地点视觉试玩台。[D-015](../governance/decision-log-cn.md)只批准一张指定 AI 生成图作为 P00 的 D 层艺术背景；运行时仍只读取仓库内静态文件，不联网、不下载，也不调用生成服务。地点沙盘是代码原生无比例叙事图，不是历史地图。
 
 因此本里程碑：
 
 - 已下载资源：0；
+- 已登记项目内 AI 生成 D 层资产：1；
 - 已安装外部工具：0；
 - 仓库中的外部原件：0；
-- SHA-256：均为 N/A；
+- 已登记资产 SHA-256：`e5ae5fc1e01b68ea4500457cc191e0961b5a845ab4fce096ba52c86be35f6dfe`；
 - 允许的下一步：执行双人规则复算、五人事实/推演理解测试、AI 越界测试和计时走查，并维护视觉规范/提示词文本；进入 `VG-1`、下载、生成、图生 3D、Blender 或 Unity 前必须另立决定。
 
 ## 2. 研究引用登记
@@ -54,6 +55,7 @@
 | REF-028 | [中科院自然科学史研究所：王祯《农书》版本研究活动纪要](https://agri-history.ihns.ac.cn/news/watabe20101027.htm) | 页面核查于 2026-08-10 | 未标开放再分发许可 | 元刻已佚、嘉靖本/四库本系统与插图版本差异研究入口 | 否/未获授权 | N/A / N/A | research-only；未下载 |
 | MEDIA-002 | [Wikimedia Commons：里耶秦简邮书封检照片](https://commons.wikimedia.org/wiki/File:Liye_Qing_Slips,_containing_%22A_set_of_envelopes_were_delivered_from_Dongting_Commandery_to_Qianling_county%22.jpg) | 文件页核查于 2026-08-10 | CC BY 4.0；须署名、链接许可并标记修改 | 简牍/封检视觉参考；不得冒充 8-1511 原件 | yes | N/A / N/A | compatible candidate；未下载 |
 | MEDIA-003 | [日本国立公文书馆：《農書5》数字化图像](https://www.digital.archives.go.jp/img/4220601) | 册次 0005；相关内容在线定位于查看器图像 79–85；核查于 2026-08-10 | [馆方自定义开放复用条款](https://www.digital.archives.go.jp/secondary-use)：营利/非营利可复制、改编、再分发，无需申请；**不是 CC0 图像** | 未来档案教程可能使用的最小古籍页段；须登记图像序号/叶码、来源与修改 | yes；custom open terms，第三方权利由使用者处理 | N/A / N/A | compatible candidate；未下载 |
+| MEDIA-004 | 项目内 AI 生成图 `WZ-VIS-SCN-001`；[来源记录](../../prototypes/wang-zhen-g3p/assets/PROVENANCE.md) | 1672×941；2,104,941 bytes；2026-08-10 | 用户明确授权纳入本项目；生成参数未完整保留，不推导第三方再利用许可 | 仅作 P00 的 D 层档案/活字氛围背景；不是史实证据 | 仅本项目当前用途已授权；其他用途未评估 | `prototypes/wang-zhen-g3p/assets/wz-d-archive-workbench-hero-v01.png` / `e5ae5fc1...f6dfe` | approved-for-V0.2；不作 A/B、图像训练或文物复原 |
 
 这些来源只用于事实核对和引用，不会把 PDF、页面图片或长篇全文装入产品。
 

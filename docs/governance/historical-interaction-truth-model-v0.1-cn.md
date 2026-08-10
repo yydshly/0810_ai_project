@@ -199,4 +199,4 @@ AI 不参与状态裁决。相同初始状态、选择和规则版本必须得�
 
 本模型把王祯木活字重新提名为首份 3–5 分钟互动切片的**纸面候选**，不是把 G2-E 的“无真实历史分支”结论改成通过。候选契约见[王祯木活字互动切片契约](../research/chapter-e-wang-zhen-interaction-contract-v0.1-cn.md)，逐步执行稿见[G3-P 纸面互动原型 v0.1](../prototypes/chapter-e-wang-zhen-paper-prototype-v0.1-cn.md)。原型成稿只允许开始独立走查，不等于门禁通过。
 
-当前除文档、规则表和纸面验收外，只允许 [D-013](decision-log-cn.md) 定义的零依赖离线测试工具，以及 [D-014](decision-log-cn.md) 定义的[视觉生产预备文档与提示词](../visual/chapter-e-visual-direction-and-asset-workflow-v0.1-cn.md)；两者都必须使用同一 A/B/C/D 契约并保持门禁待定。任何生成视觉默认属于 D，永不成为 A/B 证据。不创建引擎、正式章节代码或资产，不下载/生成图像、字体、模型或地图，也不公开发布。
+当前除文档、规则表和纸面验收外，允许 [D-013](decision-log-cn.md) 的零依赖离线测试工具、[D-014](decision-log-cn.md) 的视觉预备文档，以及 [D-015](decision-log-cn.md) 明确点名的 V0.2 单张 AI 生成 D 层背景与代码原生地点沙盘。它们都必须使用同一 A/B/C/D 契约并保持门禁待定；生成视觉永不成为 A/B 证据。除此以外不创建引擎、正式章节工程或其他资产，不下载图像、字体、模型或真实地图，也不公开发布。

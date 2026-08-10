@@ -257,16 +257,24 @@
     );
   }
 
-  function stateGrid(state, title) {
+  function stateGrid(state, title, previousState) {
     const items = model.STATE_ORDER.map(function (key) {
+      const value = Number(state[key]);
+      const previousValue = previousState ? Number(previousState[key]) : value;
+      const changed = previousState && previousValue !== value;
       return (
-        '<div class="state-item">' +
+        '<div class="state-item' +
+        (changed ? " is-changed" : "") +
+        '">' +
         "<dt>" +
         escapeHtml(model.STATE_LABELS[key]) +
         "</dt>" +
         "<dd><span class=\"state-value\">" +
-        Number(state[key]) +
+        value +
         '</span><span class="state-unit">模型值<br>无历史单位</span></dd>' +
+        (changed
+          ? '<span class="state-change">本步变化：' + previousValue + " → " + value + "</span>"
+          : '<span class="state-change is-stable">本步未变</span>') +
         "</div>"
       );
     }).join("");
@@ -302,6 +310,7 @@
       '<span class="choice-title">' +
       escapeHtml(title) +
       "</span>" +
+      '<span class="choice-feedback" aria-hidden="true"><span class="choice-feedback-idle">选择此方案</span><span class="choice-feedback-selected">已选择 · 尚未锁定</span></span>' +
       '<dl class="tradeoff">' +
       "<div><dt>收益</dt><dd>" +
       escapeHtml(benefit) +
@@ -329,27 +338,30 @@
     return (
       stepHeader(
         "P00",
-        "开始界面",
+        "地点入口",
         "字在轮上",
-        "一份受史料约束的木活字流程推演",
+        "章节 E：书坊与水路 · 地点视觉沙盘（叙事层）",
         true,
       ) +
       '<div class="hero-status">' +
       '<span class="gate-badge">G3-P 测试中</span>' +
-      '<span class="layer-tag layer-d">D｜界面叙述·非历史现场复原</span>' +
+      '<span class="layer-tag layer-d">D｜AI 生成叙事背景·非史实复原</span>' +
       "</div>" +
-      '<p class="hero-copy">你将以现代档案整理者身份运行一个模型。你不是王祯，也不替历史人物作证。</p>' +
+      '<p class="hero-copy">现代档案界面只是一层轻框架；主体是一张可检查的地点地图与小镇横截面。你不是王祯，也不替历史人物作证。</p>' +
+      '<p class="hero-art-note"><strong>D 层视觉解释：</strong>背景为 AI 生成艺术图；图中器物、似字纹理和空间不是史实证据。</p>' +
       '<section class="place-tableau" aria-label="章节地点视觉沙盘">' +
       '<div class="place-tableau__caption"><span class="layer-tag layer-d">D</span><strong>地点视觉沙盘</strong><span>叙事解释层 · 非 1298 年现场复原</span></div>' +
-      '<div class="place-tableau__map" aria-hidden="true">' +
+      '<div class="place-tableau__map" aria-label="书坊、水路、道路、田地、市集、水埠与宅院的叙事层位置关系">' +
       '<span class="terrain terrain-one"></span><span class="terrain terrain-two"></span>' +
       '<span class="waterway"></span><span class="road road-one"></span><span class="road road-two"></span>' +
-      '<button class="place-node place-node--workshop" type="button" data-action="place-workshop"><b>书坊</b><small>木活字</small></button>' +
-      '<button class="place-node place-node--market" type="button" data-action="place-market"><b>市集</b><small>纸墨与人流</small></button>' +
-      '<button class="place-node place-node--wharf" type="button" data-action="place-wharf"><b>水埠</b><small>材料来路</small></button>' +
+      '<button class="place-node place-node--workshop" type="button" data-action="place-workshop" aria-pressed="false"><b>书坊</b><small>木活字流程锚点</small></button>' +
+      '<button class="place-node place-node--market" type="button" data-action="place-market" aria-pressed="false"><b>市集</b><small>纸墨与人流</small></button>' +
+      '<button class="place-node place-node--wharf" type="button" data-action="place-wharf" aria-pressed="false"><b>水埠</b><small>材料来路</small></button>' +
+      '<button class="place-node place-node--homes" type="button" data-action="place-homes" aria-pressed="false"><b>宅院</b><small>生活界面</small></button>' +
       '<span class="map-label map-label--field">田地</span><span class="map-label map-label--ridge">山脊</span>' +
       '</div>' +
-      '<p class="place-tableau__hint">点击地点查看它在本章叙事中承担的作用；这些位置关系是为理解生产、流通与选择而做的抽象表达。</p>' +
+      '<div class="place-inspector" id="place-inspector" aria-live="polite"><span class="layer-tag layer-d">D</span><div><strong>从地图选择一个地点</strong><p>用地点关系理解工艺为什么不只发生在一间屋子里。</p></div></div>' +
+      '<p class="place-tableau__hint">点击地点查看叙事层地点卡；位置关系用于理解生产、流通与生活，不是精确历史地图。</p>' +
       '</section>' +
       '<div class="action-row">' +
       actionButton("先看材料怎么说", "start", "primary") +
@@ -504,7 +516,7 @@
       "</h3>" +
       "<p>符号不代表已佚县志中的真实文字。</p>" +
       "</div></div>" +
-      stateGrid(state, "WZ-R-C01-v1 结算后的六项模型状态") +
+      stateGrid(state, "WZ-R-C01-v1 结算后的六项模型状态", session.states.initial) +
       layerBlock(
         "C",
         "C｜本次模型结果",
@@ -560,7 +572,7 @@
   function renderP08BeforeClose() {
     return (
       stepHeader("P08", "即时状态与固定收束", "先记录选择造成的临时差异", "下一动作不是第三项选择，而是关闭所有路径共同必须完成的步骤。") +
-      stateGrid(session.states.immediateAfterC02, "WZ-R-C02-v1 结算后的即时状态") +
+      stateGrid(session.states.immediateAfterC02, "WZ-R-C02-v1 结算后的即时状态", session.states.afterC01) +
       '<section class="fixed-closure">' +
       '<div class="layer-heading"><span class="layer-tag layer-c">C</span><h3>C｜固定流程收束·不是玩家选择</h3></div>' +
       (session.choiceC02 === "WZ-C02-A"
@@ -587,7 +599,7 @@
 
     return (
       stepHeader("P08", "固定收束已完成", "过程次序不同，合规边界相同", "替代路径只在同一输入下复算，不表示历史可能性排名。") +
-      stateGrid(session.states.afterClose, "WZ-R-CLOSE-v1 关闭后的模型状态") +
+      stateGrid(session.states.afterClose, "WZ-R-CLOSE-v1 关闭后的模型状态", session.states.immediateAfterC02) +
       '<div class="path-grid">' +
       '<article class="path-card">' +
       "<h3>本次选择路径</h3>" +
@@ -804,6 +816,7 @@
     }
 
     const stepId = STEP_META[session.step].id;
+    screen.dataset.step = stepId;
     markDisclaimer(stepId);
     updateProgress();
     updateSessionRail();
@@ -859,15 +872,25 @@
     bindCommonActions();
 
     [
-      ["place-workshop", "书坊：把工艺问题放入本章的生产现场。"],
-      ["place-market", "市集：纸墨、劳力与需求在这里汇集。"],
-      ["place-wharf", "水埠：材料与信息通过水路进入聚落。"],
+      ["place-workshop", "书坊", "木活字在此被整理、试排与复核。它把工艺问题放入本章的生产现场。"],
+      ["place-market", "市集", "纸墨、劳力与需求在此汇集。选择的代价会通过这种关系被玩家理解。"],
+      ["place-wharf", "水埠", "材料与信息通过水路进入聚落；它提示生产并非孤立发生。"],
+      ["place-homes", "宅院", "生活与生产在此相邻；这是匿名叙事模块，没有具名居民、建筑样式或真实地址。"],
     ].forEach(function (entry) {
       const place = screen.querySelector('[data-action="' + entry[0] + '"]');
       if (place) {
         place.addEventListener("click", function () {
           recordEvent("place_tableau_opened", { place_id: entry[0], layer: "D" });
-          showToast(entry[1] + " 这是叙事视觉层，不是现场复原。");
+          const inspector = screen.querySelector("#place-inspector");
+          if (inspector) {
+            inspector.innerHTML = '<span class="layer-tag layer-d">D</span><div><strong>' + escapeHtml(entry[1]) + '</strong><p>' + escapeHtml(entry[2]) + '</p><small>地点关系为叙事视觉解释，不是历史现场复原。</small></div>';
+          }
+          screen.querySelectorAll(".place-node").forEach(function (node) {
+            const active = node === place;
+            node.classList.toggle("is-selected", active);
+            node.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          showToast(entry[1] + " 已在地点沙盘中展开。");
         });
       }
     });
@@ -1110,6 +1133,7 @@
       participant_code: session.participantCode,
       input_lock_sequence: session.sequence,
       app_version: model.VERSIONS.prototype,
+      visual_experience_version: model.VERSIONS.visualExperience,
       prototype_version: model.VERSIONS.paperPrototype,
       truth_model_version: model.VERSIONS.truthModel,
       evidence_pack_version: model.VERSIONS.evidencePack,
@@ -1132,6 +1156,18 @@
         "../../docs/research/chapter-e-wang-zhen-interaction-contract-v0.1-cn.md",
         "../../docs/governance/historical-interaction-truth-model-v0.1-cn.md",
         "../../docs/research/chapter-e-wang-zhen-evidence-contract-v0.1-cn.md",
+        "assets/PROVENANCE.md",
+      ],
+      visual_assets: [
+        {
+          asset_id: "WZ-VIS-SCN-001",
+          path: "assets/wz-d-archive-workbench-hero-v01.png",
+          layer: "D",
+          ai_generated: true,
+          historical_evidence: false,
+          historical_reconstruction: false,
+          sha256: "e5ae5fc1e01b68ea4500457cc191e0961b5a845ab4fce096ba52c86be35f6dfe",
+        },
       ],
       scenario_input_id: session.inputId,
       input_assignment_rule: "odd_sequence_INPUT-01_even_sequence_INPUT-02",

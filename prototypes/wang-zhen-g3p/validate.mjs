@@ -16,7 +16,10 @@ const files = {
   model: path.join(here, "model.js"),
   app: path.join(here, "app.js"),
   readme: path.join(here, "README.md"),
+  provenance: path.join(here, "assets", "PROVENANCE.md"),
 };
+
+const heroAsset = path.join(here, "assets", "wz-d-archive-workbench-hero-v01.png");
 
 const source = Object.fromEntries(
   Object.entries(files).map(([name, file]) => [name, fs.readFileSync(file, "utf8")]),
@@ -27,12 +30,33 @@ new vm.Script(source.model, { filename: "model.js" });
 new vm.Script(source.app, { filename: "app.js" });
 
 assert.equal(model.VERSIONS.paperPrototype, "WZ-PAPER-0.1");
+assert.equal(model.VERSIONS.prototype, "WZ-WEB-0.2");
+assert.equal(model.VERSIONS.visualExperience, "WZ-VISUAL-0.2");
 assert.equal(model.VERSIONS.truthModel, "SHZ-TRUTH-0.1");
 assert.equal(model.VERSIONS.evidencePack, "WZ-G2E-0.1");
 assert.equal(model.VERSIONS.ruleset, "WZ-RULESET-0.1");
 
 const snapshotHash = crypto.createHash("sha256").update(model.A_SNAPSHOT.canonical, "utf8").digest("hex");
 assert.equal(snapshotHash, model.A_SNAPSHOT.sha256, "A 快照 SHA-256 不一致");
+
+assert.ok(fs.existsSync(heroAsset), "V0.2 D 层背景图不存在");
+const heroBytes = fs.readFileSync(heroAsset);
+assert.equal(heroBytes.length, 2104941, "D 层背景图大小与来源记录不一致");
+assert.deepEqual(Array.from(heroBytes.subarray(0, 8)), [137, 80, 78, 71, 13, 10, 26, 10]);
+assert.equal(
+  crypto.createHash("sha256").update(heroBytes).digest("hex"),
+  "e5ae5fc1e01b68ea4500457cc191e0961b5a845ab4fce096ba52c86be35f6dfe",
+  "D 层背景图 SHA-256 与来源记录不一致",
+);
+for (const marker of [
+  "WZ-VIS-SCN-001",
+  "ai_generated",
+  "historical_evidence",
+  "historical_reconstruction",
+  "似字纹理",
+]) {
+  assert.ok(source.provenance.includes(marker), `来源记录缺少：${marker}`);
+}
 
 const c01Expected = {
   "WZ-INPUT-01/WZ-C01-A": [1, 0, 0, 0, 0, 1],
@@ -92,6 +116,9 @@ for (const label of [
   "B｜史实约束",
   "C｜假设推演·非史实记载",
   "D｜抽象表现·非复原",
+  "D｜AI 生成叙事背景·非史实复原",
+  "地点视觉沙盘",
+  "不是史实证据",
   "G3-P 测试中",
   "尚未完成双人复算与五人测试",
   "verdict: pending",
@@ -108,6 +135,7 @@ for (const field of [
   "fixed_a_snapshot_sha256",
   "understanding_check",
   "pending_external_tests",
+  "visual_assets",
 ]) {
   assert.ok(source.app.includes(field), `匿名记录缺少字段：${field}`);
 }
@@ -117,6 +145,12 @@ assert.match(source.html, /<meta charset="utf-8">/);
 assert.match(source.html, /name="viewport"/);
 assert.match(source.html, /<script src="model\.js" defer><\/script>/);
 assert.match(source.html, /<script src="app\.js" defer><\/script>/);
+assert.match(source.css, /screen\[data-step="P00"\]/);
+assert.match(source.css, /wz-d-archive-workbench-hero-v01\.png/);
+assert.match(source.app, /place-node--homes/);
+assert.ok(!source.app.includes('place-tableau__map" aria-hidden="true"'), "地点按钮不得放在 aria-hidden 容器中");
+assert.ok(!/animationend|transitionend/.test(source.app), "业务结算不得依赖动画结束事件");
+assert.match(source.css, /prefers-reduced-motion:\s*reduce/);
 
 const forbiddenPatterns = [
   /https?:\/\//i,
@@ -148,8 +182,18 @@ for (const match of source.html.matchAll(linkPattern)) {
   assert.ok(fs.existsSync(resolved), `相对资源不存在：${target}`);
 }
 
+for (const match of source.css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
+  const target = match[1];
+  if (target.startsWith("data:")) {
+    continue;
+  }
+  const resolved = path.resolve(here, decodeURIComponent(target));
+  assert.ok(fs.existsSync(resolved), `CSS 相对资源不存在：${target}`);
+}
+
 console.log("规则矩阵：8/8 组合通过");
 console.log("必测路径：P-A、P-B 通过");
 console.log("固定史实：A 快照 SHA-256 通过");
 console.log("静态边界：P00–P10、四层标签、匿名记录与相对资源通过");
+console.log("视觉资产：V0.2 D 层背景、地点沙盘、来源记录与哈希通过");
 console.log("网络/依赖：未发现外链、网络 API、持久化存储或模块依赖");

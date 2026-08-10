@@ -105,4 +105,4 @@ quarantine\   来源或许可尚未确认、禁止使用的内容
 
 ## 8. 当前阶段结论
 
-当前处于 G3-P 真人验收等待期，并已完成 [D-014](decision-log-cn.md)批准的[视觉生产预备规范](../visual/chapter-e-visual-direction-and-asset-workflow-v0.1-cn.md)。本阶段只需要文档、提示词、目录和授权模板，不需要二进制地图、图片、音频、模型、字体或工具。因此资源下载、安装和生成量均为 **0**；`VG-1` 及以后必须等待单独决定，只维护本政策和[免费资源清单](../resources/free-resource-inventory-cn.md)。
+当前处于 G3-P 真人验收等待期。[D-015](decision-log-cn.md)按用户明确授权，只允许将一张项目内 AI 生成图作为 V0.2 的 D 层背景并随试玩台提交；它已记录来源任务、尺寸、SHA-256、用途和误读风险。外部下载、安装、付费资源、真实地图、三维、字体和工具仍为 **0**。任何新增资源或 `VG-2` 及以后生产仍须单独决定，并更新[免费资源清单](../resources/free-resource-inventory-cn.md)。

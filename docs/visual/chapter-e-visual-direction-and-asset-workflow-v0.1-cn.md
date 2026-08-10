@@ -2,6 +2,8 @@
 
 状态：视觉生产预备基线；仅 `VG-0` 通过文档评审，未授权资产生产
 
+后续状态： [D-015](../governance/decision-log-cn.md) 已单独批准 V0.2 的一张项目内 AI 生成 D 层背景与代码原生地点沙盘。该例外不回写本规范的历史基线，也不放行其他生成、下载、图生 3D、Blender 或 Unity 工作。
+
 关联决定：[D-014](../governance/decision-log-cn.md)
 
 上游约束：
