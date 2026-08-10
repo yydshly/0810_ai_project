@@ -187,6 +187,11 @@
         viewedRelationIds: [],
         sourceIds: [],
       },
+      eraMapExperience: {
+        viewedModeIds: ["geographic"],
+        modeSwitchCount: 0,
+        historicalIllustrationInteracted: false,
+      },
       choiceC01: null,
       choiceC02: null,
       closureDone: false,
@@ -620,6 +625,33 @@
     const mapRoot = screen.querySelector("#era-map-root");
     if (mapRoot && window.ShanheEraMap) {
       activeEraMapController = window.ShanheEraMap.mount(mapRoot, {
+        onMapModeChanged: function (payload) {
+          const experience = session.eraMapExperience;
+          if (!experience.viewedModeIds.includes(payload.modeId)) {
+            experience.viewedModeIds.push(payload.modeId);
+          }
+          experience.modeSwitchCount += 1;
+          recordEvent("era_map_mode_changed", {
+            mode_id: payload.modeId,
+            reference_id: payload.referenceId,
+            georeferenced: payload.georeferenced,
+            historical_boundary_geometry: null,
+            gate_effect: "none",
+          });
+        },
+        onHistoricalIllustrationInteracted: function (payload) {
+          if (session.eraMapExperience.historicalIllustrationInteracted) return;
+          session.eraMapExperience.historicalIllustrationInteracted = true;
+          recordEvent("historical_illustration_interacted", {
+            reference_id: payload.referenceId,
+            interactive_asset_id: payload.interactiveAssetId,
+            interaction_kind: payload.interactionKind,
+            georeferenced: false,
+            data_crs: null,
+            historical_boundary_geometry: null,
+            gate_effect: "none",
+          });
+        },
         onHistoricalNodeViewed: function (payload) {
           const exploration = session.historicalRelationExploration;
           if (exploration.viewedNodeIds.includes(payload.nodeId)) return;
@@ -654,19 +686,19 @@
         "P00",
         "地点入口",
         "字在轮上",
-        "章节 E：真实地理地图 · 元代史料关系 · 旌德地点切片",
+        "章节 E：真实地理地图 · 元代历史绘图 · 旌德地点切片",
         true,
       ) +
       '<div class="hero-status">' +
       '<span class="gate-badge">G3-P 测试中</span>' +
       '<span class="layer-tag layer-d">D｜AI 生成叙事背景·非史实复原</span>' +
       "</div>" +
-      '<p class="hero-copy">先在真实经纬度地图上查看《元史》可证的江浙行省—宁国路—旌德县关系节点，再沿现代地理锚点进入地点切片。节点连线不是边界、道路或距离。你不是王祯，也不替历史人物作证。</p>' +
+      '<p class="hero-copy">可在“真实地理”与“元代地图”之间切换：前者提供真实经纬度、河流和现代省界参照；后者把 1294 年开放历史绘图变成可缩放、可点选的本地矢量地图。两者共同联动《元史》可证的江浙行省—宁国路—旌德县关系，但都不伪造 1298 精确疆界。</p>' +
       '<section class="era-entry" aria-labelledby="era-entry-title">' +
-      '<div class="era-entry__heading"><div><span class="eyebrow">真实地理地图入口</span><h2 id="era-entry-title">元代 · 1298 年章节定位</h2></div>' +
+      '<div class="era-entry__heading"><div><span class="eyebrow">朝代双地图入口</span><h2 id="era-entry-title">元代 · 1298 年章节定位</h2></div>' +
       '<div class="era-entry__labels"><span class="layer-tag layer-a">A｜《元史》行政关系</span><span class="layer-tag layer-b">B｜现代开放地理锚点</span><span class="layer-tag layer-d">D｜连线表现·非边界路线</span></div></div>' +
       '<div id="era-map-root" class="era-map-mount"><p>正在装载本地 WGS84 矢量地图……</p></div>' +
-      '<p class="era-entry__boundary"><strong>边界：</strong>主地图由 Natural Earth 的真实经纬度矢量和 Wikidata 的现代旌德代表点绘制，可平移、缩放、读取坐标与比例尺；它不是元代疆界。项目尚无可再分发且可核验的 1298 元代边界 GIS，因此不绘制伪精确边界。1294 参考绘图只保留为可关闭的非 GIS 图解。</p>' +
+      '<p class="era-entry__boundary"><strong>边界：</strong>“真实地理”由 Natural Earth 与 Wikidata 绘制，可读取经纬度和比例尺，但不是元代疆界；“元代地图”来自 1294 开放历史绘图，可独立平移、缩放和点选江浙关系，但无 CRS、不是 1298 精确测绘。现有可靠元代边界 GIS 门禁仍失败关闭。</p>' +
       '<button class="button button-secondary" type="button" data-action="enter-town">跳过地图引导，直接进入地点切片</button>' +
       '</section>' +
       '<section class="town-game-section" id="town-game-section" hidden aria-labelledby="town-game-title">' +
@@ -1514,11 +1546,24 @@
         {
           asset_id: "WZ-MAP-YUAN-1294-01",
           path: "assets/maps/yuan-1294-administrative-map.svg",
-          layer: "optional_historical_illustration_reference",
+          layer: "historical_illustration_source",
           license: "CC BY 4.0",
           historical_evidence: "secondary_visual_reference",
           historical_reconstruction: false,
           sha256: "ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3",
+        },
+        {
+          asset_id: "WZ-MAP-YUAN-1294-INTERACTIVE-01",
+          path: "assets/maps/yuan-1294-interactive-vector.js",
+          parent_asset_id: "WZ-MAP-YUAN-1294-01",
+          layer: "interactive_historical_illustration_non_gis",
+          license: "CC BY 4.0",
+          renderer: "inline-svg-vector",
+          georeferenced: false,
+          data_crs: null,
+          historical_boundary_geometry: false,
+          historical_reconstruction: false,
+          sha256: "6115e3608f859addd714abd23d16d945c8dcfbf5daed030fe12c65b5a00a06d6",
         },
         {
           asset_id: "WZ-HIST-YUAN-1298-REL-01",
@@ -1554,12 +1599,20 @@
         dataset_id: "WZ-GEO-CHINA-WGS84-01",
         data_crs: "EPSG:4326",
         display_projection: "WebMercator",
-        renderer: "geospatial-vector",
+        renderer: "geospatial-vector+interactive-historical-vector",
         historical_reference_map_id: "WZ-MAP-YUAN-1294-01",
+        historical_interactive_asset_id: "WZ-MAP-YUAN-1294-INTERACTIVE-01",
         historical_relation_layer_id: "WZ-HIST-YUAN-1298-REL-01",
         chapter_year: 1298,
+        historical_reference_year: 1294,
         route_labels: ["元代天下", "江浙行省", "宁国路", "旌德县"],
+        display_mode_ids: ["geographic", "historical_illustration"],
+        viewed_mode_ids: session.eraMapExperience.viewedModeIds.slice(),
+        mode_switch_count: session.eraMapExperience.modeSwitchCount,
+        historical_illustration_interacted: session.eraMapExperience.historicalIllustrationInteracted,
         modern_geographic_reference: true,
+        historical_reference_georeferenced: false,
+        historical_reference_data_crs: null,
         historical_boundary_geometry_available: false,
         exact_historical_coordinates: false,
         relation_semantics: "administrative_relation_not_boundary_route_or_distance",

@@ -17,6 +17,7 @@ const files = {
   app: path.join(here, "app.js"),
   geoData: path.join(here, "assets", "maps", "china-geography-wgs84.js"),
   historyData: path.join(here, "assets", "maps", "yuan-admin-relations-1298.js"),
+  historicalVector: path.join(here, "assets", "maps", "yuan-1294-interactive-vector.js"),
   eraMapData: path.join(here, "game", "era-map-data.js"),
   eraMap: path.join(here, "game", "era-map.js"),
   worldData: path.join(here, "game", "world-data.js"),
@@ -34,6 +35,7 @@ const files = {
 };
 
 const heroAsset = path.join(here, "assets", "wz-d-archive-workbench-hero-v01.png");
+const qaV06Asset = path.join(here, "qa", "v06-yuan-interactive-map.png");
 
 const source = Object.fromEntries(
   Object.entries(files).map(([name, file]) => [name, fs.readFileSync(file, "utf8")]),
@@ -44,6 +46,7 @@ new vm.Script(source.model, { filename: "model.js" });
 new vm.Script(source.app, { filename: "app.js" });
 new vm.Script(source.geoData, { filename: "assets/maps/china-geography-wgs84.js" });
 new vm.Script(source.historyData, { filename: "assets/maps/yuan-admin-relations-1298.js" });
+new vm.Script(source.historicalVector, { filename: "assets/maps/yuan-1294-interactive-vector.js" });
 new vm.Script(source.eraMapData, { filename: "game/era-map-data.js" });
 new vm.Script(source.eraMap, { filename: "game/era-map.js" });
 new vm.Script(source.worldData, { filename: "game/world-data.js" });
@@ -55,14 +58,17 @@ const geoData = JSON.parse(JSON.stringify(geoDataContext.ShanheGeoData));
 const historyDataContext = vm.createContext({});
 new vm.Script(source.historyData, { filename: "assets/maps/yuan-admin-relations-1298.js" }).runInContext(historyDataContext);
 const historyData = JSON.parse(JSON.stringify(historyDataContext.ShanheYuanAdminRelations));
+const historicalVectorContext = vm.createContext({});
+new vm.Script(source.historicalVector, { filename: "assets/maps/yuan-1294-interactive-vector.js" }).runInContext(historicalVectorContext);
+const historicalVector = historicalVectorContext.ShanheYuan1294Vector;
 const eraMapData = require(files.eraMapData);
 const eraMap = require(files.eraMap);
 const worldApi = require(files.worldData);
 const game2d = require(files.game2d);
 
 assert.equal(model.VERSIONS.paperPrototype, "WZ-PAPER-0.1");
-assert.equal(model.VERSIONS.prototype, "WZ-WEB-0.5");
-assert.equal(model.VERSIONS.visualExperience, "WZ-VISUAL-0.5");
+assert.equal(model.VERSIONS.prototype, "WZ-WEB-0.6");
+assert.equal(model.VERSIONS.visualExperience, "WZ-VISUAL-0.6");
 assert.equal(model.VERSIONS.truthModel, "SHZ-TRUTH-0.1");
 assert.equal(model.VERSIONS.evidencePack, "WZ-G2E-0.1");
 assert.equal(model.VERSIONS.ruleset, "WZ-RULESET-0.1");
@@ -79,6 +85,9 @@ assert.equal(
   "e5ae5fc1e01b68ea4500457cc191e0961b5a845ab4fce096ba52c86be35f6dfe",
   "D 层背景图 SHA-256 与来源记录不一致",
 );
+const qaV06Bytes = fs.readFileSync(qaV06Asset);
+assert.ok(qaV06Bytes.length > 50000, "V0.6 浏览器截图异常或缺失");
+assert.deepEqual(Array.from(qaV06Bytes.subarray(0, 8)), [137, 80, 78, 71, 13, 10, 26, 10]);
 for (const marker of [
   "WZ-VIS-SCN-001",
   "ai_generated",
@@ -106,13 +115,15 @@ function verifyRecordedAsset(file, record, expected, label) {
 
 const mapManifest = JSON.parse(source.mapManifest);
 assert.equal(mapManifest.schema_version, "1.0");
-assert.equal(mapManifest.assets.length, 3, "地图清单应包含真实地理主数据、元代关系数据与历史参考绘图三项");
+assert.equal(mapManifest.assets.length, 4, "地图清单应包含真实地理、元代关系、历史参考原图与交互派生矢量四项");
 const geoRecord = mapManifest.assets.find((record) => record.asset_id === "WZ-GEO-CHINA-WGS84-01");
 const historyRecord = mapManifest.assets.find((record) => record.asset_id === "WZ-HIST-YUAN-1298-REL-01");
 const referenceMapRecord = mapManifest.assets.find((record) => record.asset_id === "WZ-MAP-YUAN-1294-01");
+const interactiveMapRecord = mapManifest.assets.find((record) => record.asset_id === "WZ-MAP-YUAN-1294-INTERACTIVE-01");
 assert.ok(geoRecord, "地图清单缺少 WGS84 真实地理主数据");
 assert.ok(historyRecord, "地图清单缺少 1298 元代行政关系数据");
 assert.ok(referenceMapRecord, "地图清单缺少 1294 历史参考绘图");
+assert.ok(interactiveMapRecord, "地图清单缺少 1294 交互派生矢量");
 assert.equal(geoRecord.path, "china-geography-wgs84.js");
 assert.equal(geoRecord.commercial_redistribution, true);
 assert.equal(geoRecord.modification, true);
@@ -188,7 +199,7 @@ assert.equal(referenceMapRecord.license, "CC BY 4.0");
 assert.equal(referenceMapRecord.commercial_redistribution, true);
 assert.equal(referenceMapRecord.modification, true);
 assert.match(referenceMapRecord.license_url, /creativecommons\.org\/licenses\/by\/4\.0/);
-assert.equal(referenceMapRecord.truth_layer, "secondary historical illustration reference; not the primary map and not GIS");
+assert.equal(referenceMapRecord.truth_layer, "secondary historical illustration source; not GIS and not exact 1298 boundary evidence");
 const referenceMapAsset = path.join(here, "assets", "maps", referenceMapRecord.path);
 const mapBytes = verifyRecordedAsset(
   referenceMapAsset,
@@ -202,6 +213,43 @@ const mapBytes = verifyRecordedAsset(
 const mapSvg = mapBytes.toString("utf8");
 assert.match(mapSvg, /<svg\b/i, "地图文件不是 SVG");
 assert.doesNotMatch(mapSvg, /<script\b|javascript:/i, "地图 SVG 含可执行脚本");
+
+assert.equal(interactiveMapRecord.path, "yuan-1294-interactive-vector.js");
+assert.equal(interactiveMapRecord.parent_asset_id, referenceMapRecord.asset_id);
+assert.equal(interactiveMapRecord.parent_sha256, referenceMapRecord.sha256);
+assert.equal(interactiveMapRecord.license, "CC BY 4.0");
+assert.equal(interactiveMapRecord.commercial_redistribution, true);
+assert.equal(interactiveMapRecord.modification, true);
+assert.equal(interactiveMapRecord.georeferenced, false);
+assert.equal(interactiveMapRecord.data_crs, null);
+assert.equal(interactiveMapRecord.historical_boundary_geometry, false);
+assert.equal(interactiveMapRecord.overlay_drives_state, false);
+verifyRecordedAsset(
+  files.historicalVector,
+  interactiveMapRecord,
+  {
+    bytes: 1121446,
+    sha256: "6115e3608f859addd714abd23d16d945c8dcfbf5daed030fe12c65b5a00a06d6",
+  },
+  "1294 交互派生矢量",
+);
+assert.equal(historicalVector.id, interactiveMapRecord.asset_id);
+assert.equal(historicalVector.parentId, referenceMapRecord.asset_id);
+assert.equal(historicalVector.parentSha256, referenceMapRecord.sha256);
+assert.equal(historicalVector.referenceYear, 1294);
+assert.equal(historicalVector.chapterYear, 1298);
+assert.equal(historicalVector.georeferenced, false);
+assert.equal(historicalVector.dataCrs, null);
+assert.equal(historicalVector.historicalBoundaryGeometry, null);
+assert.match(historicalVector.svgMarkup, /<svg\b[^>]*viewBox="0 0 928 720"/);
+assert.equal((historicalVector.svgMarkup.match(/<path\b/g) || []).length, 23);
+assert.equal((historicalVector.svgMarkup.match(/<text\b/g) || []).length, 17);
+assert.match(historicalVector.svgMarkup, /id="wz-yuan-1294-clip0"/);
+assert.doesNotMatch(
+  historicalVector.svgMarkup,
+  /<script\b|<image\b|<foreignObject\b|<use\b|\son[a-z]+\s*=|javascript:|(?:xlink:)?href\s*=/i,
+  "交互派生矢量含未审计能力",
+);
 for (const marker of [
   geoRecord.asset_id,
   geoRecord.sha256,
@@ -216,6 +264,11 @@ for (const marker of [
   "1,120,146 bytes",
   "1294 元代行政区划参考绘图",
   "不等于 1298 年精确疆界",
+  interactiveMapRecord.asset_id,
+  interactiveMapRecord.sha256,
+  "1,121,446 bytes",
+  "交互派生矢量",
+  "不是把一张位图放大",
 ]) {
   assert.ok(source.mapProvenance.includes(marker), `地图来源记录缺少：${marker}`);
 }
@@ -513,8 +566,16 @@ assert.equal(eraMapData.MAP.baseDatasetId, "WZ-GEO-CHINA-WGS84-01");
 assert.equal(eraMapData.MAP.dataCrs, "EPSG:4326");
 assert.equal(eraMapData.MAP.displayProjection, "WebMercator");
 assert.equal(eraMapData.MAP.historicalReference.id, "WZ-MAP-YUAN-1294-01");
+assert.equal(eraMapData.MAP.historicalReference.interactiveId, "WZ-MAP-YUAN-1294-INTERACTIVE-01");
 assert.equal(eraMapData.MAP.historicalReference.path, "assets/maps/yuan-1294-administrative-map.svg");
+assert.equal(eraMapData.MAP.historicalReference.modeId, "historical_illustration");
+assert.equal(eraMapData.MAP.historicalReference.referenceYear, 1294);
+assert.equal(eraMapData.MAP.historicalReference.chapterYear, 1298);
+assert.equal(eraMapData.MAP.historicalReference.author, "DannamEmpire");
+assert.equal(eraMapData.MAP.historicalReference.license, "CC BY 4.0");
 assert.equal(eraMapData.MAP.historicalReference.georeferenced, false);
+assert.equal(eraMapData.MAP.historicalReference.dataCrs, null);
+assert.equal(eraMapData.MAP.historicalReference.historicalBoundaryGeometry, null);
 assert.deepEqual(
   eraMapData.STAGES.map((stage) => stage.id),
   ["yuan", "jiangzhe", "ningguo", "jingde"],
@@ -554,6 +615,17 @@ for (const marker of [
   "data-history-overlay",
   "data-history-list",
   "data-history-card",
+  "data-map-mode",
+  "historical_illustration",
+  "data-historical-vector",
+  "data-historical-vector-hotspot",
+  "renderHistoricalVectorTransform",
+  "zoomHistoricalVectorAt",
+  "setMapMode",
+  "onMapModeChanged",
+  "onHistoricalIllustrationInteracted",
+  "非 GIS｜无 CRS｜非精确边界",
+  "DannamEmpire · 2025 · CC BY 4.0",
   'data-map-layer-toggle="historicalRelations"',
   "onHistoricalNodeViewed",
   "data-map-stage",
@@ -629,7 +701,6 @@ for (const label of [
   "D｜抽象表现·非复原",
   "D｜AI 生成叙事背景·非史实复原",
   "地理基底｜真实 WGS84 矢量",
-  "历史层｜1298 边界数据缺口",
   "真实经纬度地图",
   "WGS84 / EPSG:4326",
   "Web Mercator",
@@ -637,7 +708,10 @@ for (const label of [
   "元代史料关系节点",
   "A/B｜元代行政关系",
   "非边界/路线",
-  "1294 历史参考绘图（非 GIS）",
+  "元代地图",
+  "1294 开放矢量·非 GIS",
+  "非 GIS｜无 CRS｜非精确边界",
+  "历史绘图不是精确疆界",
   "未绘制元代边界",
   "可玩地点切片",
   "D 层可玩抽象",
@@ -664,6 +738,12 @@ for (const field of [
   "viewed_history_relation_ids",
   "history_source_ids",
   "relation_semantics",
+  "historical_interactive_asset_id",
+  "display_mode_ids",
+  "viewed_mode_ids",
+  "mode_switch_count",
+  "historical_illustration_interacted",
+  "historical_reference_georeferenced",
   "place_exploration",
   "exploration_version",
   "constraint_refs",
@@ -682,6 +762,7 @@ assert.match(source.html, /<link rel="stylesheet" href="game\/game-2d\.css">/);
 assert.match(source.html, /<script src="model\.js" defer><\/script>/);
 assert.match(source.html, /<script src="assets\/maps\/china-geography-wgs84\.js" defer><\/script>/);
 assert.match(source.html, /<script src="assets\/maps\/yuan-admin-relations-1298\.js" defer><\/script>/);
+assert.match(source.html, /<script src="assets\/maps\/yuan-1294-interactive-vector\.js" defer><\/script>/);
 assert.match(source.html, /<script src="game\/era-map-data\.js" defer><\/script>/);
 assert.match(source.html, /<script src="game\/era-map\.js" defer><\/script>/);
 assert.match(source.html, /<script src="game\/world-data\.js" defer><\/script>/);
@@ -691,6 +772,7 @@ const expectedScriptOrder = [
   'src="model.js"',
   'src="assets/maps/china-geography-wgs84.js"',
   'src="assets/maps/yuan-admin-relations-1298.js"',
+  'src="assets/maps/yuan-1294-interactive-vector.js"',
   'src="game/era-map-data.js"',
   'src="game/era-map.js"',
   'src="game/world-data.js"',
@@ -711,7 +793,17 @@ assert.match(source.app, /window\.ShanheEraMap\.mount/);
 assert.match(source.app, /window\.ShanheTownGame\.mount/);
 assert.match(source.eraMap, /<canvas data-map-canvas\b/, "真实地图主视口必须由 Canvas 渲染");
 assert.doesNotMatch(source.eraMap, /<img[^>]+data-map-canvas\b/i, "真实地图主视口不得退化为图片");
-assert.match(source.eraMap, /<details class="geo-map__reference">[\s\S]*<img src="/i, "历史 SVG 只能作为折叠参考绘图");
+assert.match(source.eraMap, /data-map-mode="geographic"[^>]+aria-pressed="true"/, "缺少默认真实地理模式");
+assert.match(source.eraMap, /data-map-mode="historical_illustration"[^>]+aria-pressed="false"/, "缺少独立元代历史绘图模式");
+assert.match(source.eraMap, /data-historical-vector/, "历史绘图模式缺少内联矢量容器");
+assert.match(source.eraMap, /historicalVectorHost\.innerHTML = historicalVector\.svgMarkup/, "历史绘图未使用审计后的 SVG 路径");
+assert.match(source.eraMap, /data-historical-vector-hotspot/, "历史绘图缺少江浙关系热点");
+assert.match(source.eraMap, /data-historical-only hidden/, "历史绘图边界说明必须独立于真实地理图层");
+assert.doesNotMatch(source.eraMap, /<img[^>]+(?:historical|yuan-1294)/i, "交互历史绘图不得退化为 img 缩放");
+assert.match(source.eraMap, /1294 元代历史参考矢量绘图；非 GIS、无坐标系/);
+assert.match(source.eraMap, /非 GIS｜无 CRS｜非精确边界/);
+assert.match(source.eraMap, /DannamEmpire · 2025 · CC BY 4\.0/);
+assert.match(source.eraMap, /作者及 Wikimedia Commons 不为本项目背书/);
 assert.doesNotMatch(source.app, /<img[^>]+(?:era-map|data-map-viewport)/i, "P00 主地图不得由 app.js 直接输出图片");
 assert.match(source.eraMap, /data-map-layer-toggle="historicalRelations"/, "地图缺少元代关系图层开关");
 assert.match(source.eraMap, /data-history-overlay[^>]*aria-label="元代史料关系节点"/, "地图缺少可访问的史料节点覆盖层");
@@ -751,6 +843,34 @@ for (const forbiddenMutation of [
 ]) {
   assert.ok(!historyCallback.includes(forbiddenMutation), `史料节点查看不得修改规则态：${forbiddenMutation}`);
 }
+const mapModeCallbackStart = source.app.indexOf("onMapModeChanged: function (payload)");
+const mapModeCallbackEnd = source.app.indexOf("onHistoricalNodeViewed: function", mapModeCallbackStart);
+assert.ok(mapModeCallbackStart >= 0 && mapModeCallbackEnd > mapModeCallbackStart, "无法定位地图模式回调边界");
+const mapModeCallbacks = source.app.slice(mapModeCallbackStart, mapModeCallbackEnd);
+for (const marker of [
+  "eraMapExperience",
+  "viewedModeIds",
+  "modeSwitchCount",
+  "historicalIllustrationInteracted",
+  'recordEvent("era_map_mode_changed"',
+  'recordEvent("historical_illustration_interacted"',
+  'historical_boundary_geometry: null',
+  'gate_effect: "none"',
+]) {
+  assert.ok(mapModeCallbacks.includes(marker), `地图模式回调缺少：${marker}`);
+}
+for (const forbiddenMutation of [
+  "session.states",
+  "session.ruleTrace",
+  "session.inputId",
+  "session.choiceC01",
+  "session.choiceC02",
+  "model.applyC01",
+  "model.applyC02",
+  "model.closeRemainingStep",
+]) {
+  assert.ok(!mapModeCallbacks.includes(forbiddenMutation), `地图模式不得修改规则态：${forbiddenMutation}`);
+}
 assert.ok(!source.model.includes("WZ-HIST-NODE-"), "史料地图节点不得进入 C 层规则模型");
 const eraMapExportStart = source.app.indexOf("era_map: {");
 const eraMapExportEnd = source.app.indexOf("place_exploration: {", eraMapExportStart);
@@ -758,6 +878,13 @@ assert.ok(eraMapExportStart >= 0 && eraMapExportEnd > eraMapExportStart, "无法
 const eraMapExport = source.app.slice(eraMapExportStart, eraMapExportEnd);
 for (const marker of [
   'historical_relation_layer_id: "WZ-HIST-YUAN-1298-REL-01"',
+  'historical_interactive_asset_id: "WZ-MAP-YUAN-1294-INTERACTIVE-01"',
+  'display_mode_ids: ["geographic", "historical_illustration"]',
+  "viewed_mode_ids",
+  "mode_switch_count",
+  "historical_illustration_interacted",
+  "historical_reference_georeferenced: false",
+  "historical_reference_data_crs: null",
   'relation_semantics: "administrative_relation_not_boundary_route_or_distance"',
   "viewed_history_node_ids",
   "viewed_history_relation_ids",
@@ -770,6 +897,7 @@ for (const marker of [
   assert.ok(eraMapExport.includes(marker), `匿名地图记录缺少边界字段：${marker}`);
 }
 assert.ok(source.app.includes(historyRecord.sha256), "匿名资产记录缺少元代关系数据 SHA-256");
+assert.ok(source.app.includes(interactiveMapRecord.sha256), "匿名资产记录缺少交互历史矢量 SHA-256");
 assert.match(source.app, /const PLACE_TABLEAU = \[/);
 assert.match(source.app, /PLACE_TABLEAU\.map\(placeNode\)/);
 assert.match(source.app, /Object\.keys\(PLACE_BY_ACTION\)/);
@@ -852,6 +980,7 @@ const runtimeSource = [
   source.model,
   source.geoData,
   source.historyData,
+  source.historicalVector,
   source.eraMapData,
   source.eraMap,
   source.worldData,
@@ -874,6 +1003,11 @@ const runtimeSourceWithoutEmbeddedProvenance = [
   source.app,
 ].join("\n");
 assert.ok(!/https?:\/\//i.test(runtimeSourceWithoutEmbeddedProvenance), "运行界面源码不得请求或链接外部资源");
+assert.deepEqual(
+  Array.from(source.historicalVector.matchAll(/https?:\/\/[^"\\]+/g), (match) => match[0]),
+  ["http://www.w3.org/2000/svg"],
+  "交互历史矢量只能保留 SVG 命名空间，不得包含运行时外链",
+);
 assert.deepEqual(
   Array.from(source.geoData.matchAll(/https?:\/\/[^"\\]+/g), (match) => match[0]),
   ["https://www.naturalearthdata.com/", "https://www.wikidata.org/wiki/Q1198008"],
@@ -915,7 +1049,7 @@ console.log("固定史实：A 快照 SHA-256 通过");
 console.log("静态边界：P00–P10、四层标签、匿名记录与相对资源通过");
 console.log("真实地图：WGS84 坐标、Web Mercator 往返、32 省/149 河流与 Canvas 主视口通过");
 console.log("元代关系：3 节点/2 关系、《元史》来源、现代锚点与无边界语义通过");
-console.log("历史参考：CC BY 4.0 来源记录与 SVG 哈希通过");
+console.log("元代绘图：CC BY 4.0 原图、白名单交互矢量与双模式边界通过");
 console.log("游戏资源：2/2 CC0 PNG、许可清单与哈希通过");
 console.log("地点探索：Canvas 移动/碰撞、4/4 近距触发与规则隔离通过");
 console.log("网络/依赖：未发现外链、网络 API、持久化存储或模块依赖");

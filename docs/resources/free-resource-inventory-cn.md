@@ -1,6 +1,6 @@
-# 首章研究免费资源清单 v0.5
+# 首章研究免费资源清单 v0.6
 
-状态：V0.5 运行资源已登记；外部来源文件/资源包 9 项已下载，仓库保留 5 个最小可再分发运行文件；项目内 AI 生成 D 层资产为 1
+状态：V0.6 运行资源已登记；外部来源文件/资源包仍为 9 项，仓库保留 6 个最小可再分发运行文件；项目内 AI 生成 D 层资产为 1
 
 更新日期：2026-08-10
 
@@ -10,19 +10,19 @@
 
 ## 1. 最小需求判断
 
-当前任务仍处于 G3-P，并已形成《字在轮上》V0.5“真实地理地图—史料行政关系—章节地点—可玩切片”试玩台。[D-015](../governance/decision-log-cn.md)批准的一张 AI 生成图继续只作 P00 的 D 层艺术背景；[D-016](../governance/decision-log-cn.md)批准一幅 1294 年元代 CC BY 4.0 参考绘图与两套 Kenney CC0 素材的最小运行子集；[D-017](../governance/decision-log-cn.md)批准 Natural Earth Public Domain 与 Wikidata CC0 数据构成的离线 WGS84 主地图；[D-018](../governance/decision-log-cn.md)再批准依据《元史》审核的行政关系层及两个新增 Wikidata CC0 现代锚点 JSON。运行时只读取仓库内静态文件，不联网，也不调用生成服务。
+当前任务仍处于 G3-P，并已形成《字在轮上》V0.6“双模式朝代地图—史料行政关系—章节地点—可玩切片”试玩台。[D-015](../governance/decision-log-cn.md)批准的一张 AI 生成图继续只作 P00 的 D 层艺术背景；[D-016](../governance/decision-log-cn.md)批准一幅 1294 年元代 CC BY 4.0 参考绘图与两套 Kenney CC0 素材的最小运行子集；[D-017](../governance/decision-log-cn.md)批准 Natural Earth Public Domain 与 Wikidata CC0 数据构成的离线 WGS84 主地图；[D-018](../governance/decision-log-cn.md)再批准依据《元史》审核的行政关系层及两个新增 Wikidata CC0 现代锚点 JSON；[D-019](../governance/decision-log-cn.md)批准从既有 1294 SVG 白名单派生本地交互内联矢量。该派生 JS 继承原作者与 CC BY 4.0 许可链，不构成新的外部来源或下载。运行时只读取仓库内静态文件，不联网，也不调用生成服务。
 
-真实地理主数据只证明现代经纬度空间关系；现代省界与杭州、宣城、旌德代表点不是元代边界或 1298 年官署/县治。新增关系层只证明《元史》可核的行政隶属，节点连线不是边界、道路、距离、行程或水陆路线。1294 SVG 仅为可关闭的非 GIS 历史参考绘图；两个游戏图集全部为 D 层视觉抽象。它们都不是 1298 年精确疆界、旌德县城、书坊、人物或服饰复原。
+真实地理主数据只证明现代经纬度空间关系；现代省界与杭州、宣城、旌德代表点不是元代边界或 1298 年官署/县治。新增关系层只证明《元史》可核的行政隶属，节点连线不是边界、道路、距离、行程或水陆路线。1294 SVG 及其交互派生物只是非 GIS、无 CRS 的历史参考绘图；两个游戏图集全部为 D 层视觉抽象。它们都不是 1298 年精确疆界、旌德县城、书坊、人物或服饰复原。
 
 因此本里程碑：
 
 - 已下载并登记外部来源文件/资源包：9 项（3 个 Natural Earth GeoJSON、3 个 Wikidata 固定修订 JSON、1 幅历史参考 SVG、2 个游戏素材包）；
 - 外部资源完整留存：原始地图数据、历史参考绘图、2 个压缩包及其完整解压内容均位于 `F:\codex_resources\shanhe-zhi\`；
-- 仓库中的最小外部运行文件：5 个（1 个派生 WGS84 数据 JS、1 个派生史料关系 JS、1 个可选 SVG、2 个 PNG 图集），均允许预定再分发用途；
+- 仓库中的最小外部运行文件：6 个（1 个派生 WGS84 数据 JS、1 个派生史料关系 JS、1 个 1294 父 SVG、1 个由该 SVG 派生的交互 JS、2 个 PNG 图集），均允许预定再分发用途；
 - 已登记项目内 AI 生成 D 层资产：1；
 - 已安装外部工具：0；
 - 已登记项目内 AI 背景 SHA-256：`e5ae5fc1e01b68ea4500457cc191e0961b5a845ab4fce096ba52c86be35f6dfe`；地图原始文件、派生数据和运行图集的完整 SHA-256 见[地图来源记录](../../prototypes/wang-zhen-g3p/assets/maps/PROVENANCE.md)与[游戏素材来源记录](../../prototypes/wang-zhen-g3p/assets/game/PROVENANCE.md)；
-- 允许的下一步：执行双人规则复算、五人事实/推演理解测试、AI 越界测试和计时走查；新增地图图层、素材、生成、图生 3D、Blender、Unity 或公开发布前必须另立决定。
+- 允许的下一步：执行双人规则复算、五人事实/推演理解测试、AI 越界测试和计时走查；1298 历史边界 GIS 的三来源门禁已经失败关闭，新增地图图层、素材、生成、图生 3D、Blender、Unity 或公开发布前必须另立决定。
 
 ## 2. 研究引用登记
 
@@ -59,19 +59,20 @@
 | REF-029 | [《元史》卷六十二·地理五](https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7062) | 古代原作；页面核查于 2026-08-10 | 古代原文公版；页面贡献层许可按站点规则 | 江浙等处行中书省、宁国路、宣城倚郭及旌德县隶属关系定位；项目只保存短释义，不复制长段转录 | 古代原文可用；页面贡献文本须另行履行站点许可 | N/A / N/A | compatible historical reference；未下载 |
 | MEDIA-002 | [Wikimedia Commons：里耶秦简邮书封检照片](https://commons.wikimedia.org/wiki/File:Liye_Qing_Slips,_containing_%22A_set_of_envelopes_were_delivered_from_Dongting_Commandery_to_Qianling_county%22.jpg) | 文件页核查于 2026-08-10 | CC BY 4.0；须署名、链接许可并标记修改 | 简牍/封检视觉参考；不得冒充 8-1511 原件 | yes | N/A / N/A | compatible candidate；未下载 |
 | MEDIA-003 | [日本国立公文书馆：《農書5》数字化图像](https://www.digital.archives.go.jp/img/4220601) | 册次 0005；相关内容在线定位于查看器图像 79–85；核查于 2026-08-10 | [馆方自定义开放复用条款](https://www.digital.archives.go.jp/secondary-use)：营利/非营利可复制、改编、再分发，无需申请；**不是 CC0 图像** | 未来档案教程可能使用的最小古籍页段；须登记图像序号/叶码、来源与修改 | yes；custom open terms，第三方权利由使用者处理 | N/A / N/A | compatible candidate；未下载 |
-| MEDIA-004 | 项目内 AI 生成图 `WZ-VIS-SCN-001`；[来源记录](../../prototypes/wang-zhen-g3p/assets/PROVENANCE.md) | 1672×941；2,104,941 bytes；2026-08-10 | 用户明确授权纳入本项目；生成参数未完整保留，不推导第三方再利用许可 | 仅作 P00 的 D 层档案/活字氛围背景；不是史实证据 | 仅本项目当前用途已授权；其他用途未评估 | `prototypes/wang-zhen-g3p/assets/wz-d-archive-workbench-hero-v01.png` / `e5ae5fc1...f6dfe` | approved-for-V0.2；V0.5 沿用；不作 A/B、图像训练或文物复原 |
+| MEDIA-004 | 项目内 AI 生成图 `WZ-VIS-SCN-001`；[来源记录](../../prototypes/wang-zhen-g3p/assets/PROVENANCE.md) | 1672×941；2,104,941 bytes；2026-08-10 | 用户明确授权纳入本项目；生成参数未完整保留，不推导第三方再利用许可 | 仅作 P00 的 D 层档案/活字氛围背景；不是史实证据 | 仅本项目当前用途已授权；其他用途未评估 | `prototypes/wang-zhen-g3p/assets/wz-d-archive-workbench-hero-v01.png` / `e5ae5fc1...f6dfe` | approved-for-V0.2；V0.6 沿用；不作 A/B、图像训练或文物复原 |
 
 `REF-*` 与尚未批准的 `MEDIA-002/003` 只用于事实核对和引用，不会把 PDF、页面图片或长篇全文装入产品；`MEDIA-004` 仅按已登记的项目内 D 层用途运行。
 
-## 3. 已批准的 V0.5 运行资源
+## 3. 已批准的 V0.6 运行资源
 
-以下资源由 D-016、D-017、D-018 窄授权。完整来源或完整素材包留在 F 盘固定资源目录；仓库只复制或构建离线试玩所必需、许可允许再分发的最小文件。逐文件记录另见[地图来源记录](../../prototypes/wang-zhen-g3p/assets/maps/PROVENANCE.md)和[游戏素材来源记录](../../prototypes/wang-zhen-g3p/assets/game/PROVENANCE.md)。
+以下资源由 D-016、D-017、D-018、D-019 窄授权。完整来源或完整素材包留在 F 盘固定资源目录；仓库只复制或构建离线试玩所必需、许可允许再分发的最小文件。V0.6 没有新增外部下载，新增的交互 JS 由既有 1294 SVG 派生。逐文件记录另见[地图来源记录](../../prototypes/wang-zhen-g3p/assets/maps/PROVENANCE.md)和[游戏素材来源记录](../../prototypes/wang-zhen-g3p/assets/game/PROVENANCE.md)。
 
 | ID | 来源与版本 | 许可 | 层级与用途 | 商业再分发 | 外部主副本/来源包与 SHA-256 | 仓库最小运行文件与 SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- |
 | WZ-GEO-CHINA-WGS84-01 | [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) Admin-0/1 v5.1.1、Rivers v5.0.0；[Wikidata Q1198008](https://www.wikidata.org/wiki/Q1198008) 固定修订 2439098613 | Natural Earth Public Domain；Wikidata CC0 1.0 | 现代真实地理参照：WGS84 中国陆地、32 个现代省级几何、149 条主要河流与现代旌德代表点；不作元代边界 | 是 | 4 个原始文件位于 `F:\codex_resources\shanhe-zhi\sources\maps\`；SHA-256 依次为 `a13bf5f...5372`、`22d0e3ad...2fb5`、`bb854a90...905a`、`22bc9b04...2d98` | `prototypes/wang-zhen-g3p/assets/maps/china-geography-wgs84.js`；345,813 bytes；`3b89bb904823385c1b308ba6b66fd549a66948a6a5f8fe43f9f92d13de774262`；由 `tools/build-geodata.py` 可复建 |
 | WZ-HIST-YUAN-1298-REL-01 | [《元史》卷六十二·地理五](https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7062)；[Wikidata Q4970](https://www.wikidata.org/wiki/Q4970) 修订 2526611755、[Q360942](https://www.wikidata.org/wiki/Q360942) 修订 2529121288，并沿用 Q1198008 修订 2439098613 | 古代原文公版；项目自写短释义；Wikidata CC0 1.0 | A/B 证据关系：江浙等处行中书省 → 宁国路 → 旌德县；杭州、宣城、旌德坐标只作现代锚点；关系线非边界、非道路、非距离、非行程 | 是（仅派生关系语义与 CC0 坐标；不复制页面长段转录） | 新增 `F:\codex_resources\shanhe-zhi\sources\maps\wikidata\history-anchors\2026-08-10\Q4970.json`，126,567 bytes，`41aaf1aa17b510161d7c08059f3f49e0b7cb91c2f59a3c83c87a2bdfd6e22e33`；`Q360942.json`，34,550 bytes，`63ec59551daaa904bab6a2f14423998fa80c3b0e6e07367ea9f97be6d0e38e92`；旌德沿用 `22bc9b04...2d98` | `prototypes/wang-zhen-g3p/assets/maps/yuan-admin-relations-1298.js`；3,295 bytes；`41bff3a4fa456c7e4953a98f013146dab08022fbce40640d88c5e5c6f556e967`；由 `tools/build-yuan-admin-relations.py` 可复建 |
-| WZ-MAP-YUAN-1294-01 | [Wikimedia Commons：*China, administrative divisions - en - colored (1294)*](https://commons.wikimedia.org/wiki/File:China,_administrative_divisions_-_en_-_colored_(1294).svg)；DannamEmpire；2025-04-15 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；须署名、链接许可并说明修改 | 默认关闭的 1294 历史参考绘图；非 GIS、不驱动定位、不作精确疆界或地方测绘 | 是，须履行署名条件 | `F:\codex_resources\shanhe-zhi\maps\yuan-1294\china-administrative-divisions-1294.svg`；1,120,146 bytes；`ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3` | `prototypes/wang-zhen-g3p/assets/maps/yuan-1294-administrative-map.svg`；未修改；同 SHA-256 |
+| WZ-MAP-YUAN-1294-01 | [Wikimedia Commons：*China, administrative divisions - en - colored (1294)*](https://commons.wikimedia.org/wiki/File:China,_administrative_divisions_-_en_-_colored_(1294).svg)；DannamEmpire；2025-04-15 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；须署名、链接许可并说明修改 | 1294 历史参考绘图的审计父文件；非 GIS、无 CRS、不驱动定位、不作精确疆界或地方测绘 | 是，须履行署名条件 | `F:\codex_resources\shanhe-zhi\maps\yuan-1294\china-administrative-divisions-1294.svg`；1,120,146 bytes；`ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3` | `prototypes/wang-zhen-g3p/assets/maps/yuan-1294-administrative-map.svg`；未修改；同 SHA-256 |
+| WZ-MAP-YUAN-1294-INTERACTIVE-01 | 派生自上项 `WZ-MAP-YUAN-1294-01`；不新增外部来源或下载 | 继承 DannamEmpire / [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；须署名、链接许可并说明白名单化与交互叠层改动 | V0.6 `元代地图`模式的交互内联 SVG；可平移、缩放和点选独立史料关系热点；非 GIS、无 CRS、非 1298 精确边界 | 是，须履行署名条件 | 直接使用上项已登记父文件；无新增外部主副本 | `prototypes/wang-zhen-g3p/assets/maps/yuan-1294-interactive-vector.js`；1,121,446 bytes；`6115e3608f859addd714abd23d16d945c8dcfbf5daed030fe12c65b5a00a06d6`；由 `tools/build-yuan-interactive-vector.mjs` 固定父哈希并白名单复建 |
 | KENNEY-TINY-TOWN-1.1 | [Kenney：Tiny Town](https://kenney.nl/assets/tiny-town)；1.1；下载于 2026-08-10 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；无需署名，本项目仍保留来源 | D 层地点图块；地面、道路、树木、房屋和道具仅作通用游戏表达 | 是 | `F:\codex_resources\shanhe-zhi\sources\visual\kenney_tiny-town_1.1.zip` 及同名完整解压目录；182,243 bytes；`9768692dccff1d706408a5aedd6ca4f6cd1409506cbc84cb2f862919764be977` | `prototypes/wang-zhen-g3p/assets/game/tiny-town-1.1/tilemap_packed.png`；5,042 bytes；`3a54d99ecde790d4fdea207a3644cf130fc56fa838f1beb1507c185a95b8e902` |
 | KENNEY-ROGUELIKE-CHARACTERS-2.0 | [Kenney：Roguelike Characters](https://kenney.nl/assets/roguelike-characters)；2.0；下载于 2026-08-10 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)；无需署名，本项目仍保留来源 | D 层可移动角色图集；人物与服饰仅作通用游戏表达 | 是 | `F:\codex_resources\shanhe-zhi\sources\visual\kenney_roguelike-characters_2.0.zip` 及同名完整解压目录；63,243 bytes；`05c4c0af7326584cfffbbb196571eb9e102981d2033e90e225c5ba8da8771284` | `prototypes/wang-zhen-g3p/assets/game/roguelike-characters-2.0/roguelikeChar_transparent.png`；11,137 bytes；`771d51ca84b2c5b412027ba80c6a6b8a98bb5a983b2c58ac4f0ccf08ae4d10f2` |
 
@@ -104,11 +105,11 @@
 | 嘉靖本〈造活字印书法〉与跋的传统叶码 | 决定未来档案教程的精确古籍引用 | 已定位册次 0005、查看器图像 79–85，但查看器未给传统叶码；候选已失败，不为此下载图像 |
 | 两项技术比较是否属于 1298 年王祯可呈现的现场选择 | 决定候选 E 是可玩历史还是知识题 | G2-E 已确认均为单向优选/规定工序，失败关闭；不得虚构会议、对照实验或双路后果 |
 | 旌德试印工匠姓名、作坊位置与《旌德县志》页面 | 决定人物和空间是否可具象 | 现有材料无具名工匠，县志已佚；不命名、不复原、不生成伪页面 |
-| 可商业再分发且可核验到 1298 年的元代行政边界 GIS | 决定朝代地图能否显示可计算的历史边界 | 当前未找到合规数据；V0.5 的《元史》关系层只表示隶属，不能闭合此缺口；主地图继续常驻提示，绝不以现代省界、节点连线、1294 SVG 或 AI 推测补画元代疆界 |
+| 可商业再分发且可核验到 1298 年的元代行政边界 GIS | 决定朝代地图能否显示可计算的历史边界 | 三来源门禁已失败关闭：[`aourednik/historical-basemaps`](https://github.com/aourednik/historical-basemaps)只有世界级政权概略且权利链/精度不足；[`OpenHistoricalMap China`](https://wiki.openstreetmap.org/wiki/Open_Historical_Map/Projects/China)未找到可核验的元代内部边界覆盖；[`AtlasPI`](https://github.com/Soil911/AtlasPI)没有可闭合本章关系的元代内部几何，且上游几何来源与许可仍须逐项核验。三者均未下载；V0.6 的《元史》关系层与 1294 交互绘图不能闭合此缺口，绝不以现代省界、节点连线、无 CRS 绘图或 AI 推测补画元代疆界 |
 
 ## 5. 后续下载触发条件
 
-D-016、D-017、D-018 明列的下载已经完成并登记。此后只有同时满足以下条件才允许新增下载：
+D-016、D-017、D-018 明列的下载已经完成并登记；D-019 只生成既有 SVG 的许可继承派生文件，没有新增下载。此后只有同时满足以下条件才允许新增下载：
 
 1. 证据表明确指出某个具体缺口；
 2. 资源能直接关闭该缺口，而不是“以后可能用到”；

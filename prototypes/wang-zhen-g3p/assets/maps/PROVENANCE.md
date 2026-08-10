@@ -45,13 +45,23 @@ Natural Earth 来源：
 - 作者：DannamEmpire；创建日期：2025-04-15。
 - 来源：[Wikimedia Commons 文件页](https://commons.wikimedia.org/wiki/File:China,_administrative_divisions_-_en_-_colored_(1294).svg)。
 - 许可：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；允许商业再分发与改作，须署名、链接许可并说明改动。
-- 本地文件未修改；V0.5 仅把它保留在折叠的“历史参考绘图（非 GIS）”区域，不再把它作为主地图或叠加定位层。
+- 本地原文件未修改；V0.6 把它作为下述交互派生资产的审计父文件，不直接承担运行时定位或计算。
 - 文件大小：1,120,146 bytes。
 - SHA-256：`ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3`。
 - 外部主副本：`F:\codex_resources\shanhe-zhi\maps\yuan-1294\china-administrative-divisions-1294.svg`。
+
+## `WZ-MAP-YUAN-1294-INTERACTIVE-01`（交互派生矢量）
+
+- 运行文件：`yuan-1294-interactive-vector.js`；1,121,446 bytes；SHA-256：`6115e3608f859addd714abd23d16d945c8dcfbf5daed030fe12c65b5a00a06d6`。
+- 父资产：`WZ-MAP-YUAN-1294-01`，父文件 SHA-256 如上；继续适用 DannamEmpire / CC BY 4.0 署名链。
+- 构建脚本：`prototypes/wang-zhen-g3p/tools/build-yuan-interactive-vector.mjs`。脚本首先固定校验父文件哈希，然后白名单保留 `svg/defs/clipPath/rect/g/path/text`，拒绝脚本、事件属性、外部链接、嵌入图片、`foreignObject`、`use`、DOCTYPE 与 ENTITY。
+- 变更：为内部裁切 ID 加项目前缀，增加 `viewBox` 与展示型可访问属性，并包装为本地经典脚本；原几何和英文地名标签保留。运行时加轻微饱和度/棕色调/对比度滤镜，并另加“江浙行省”关系热点；热点主张来自 `WZ-HIST-YUAN-1298-REL-01`，不是从底图轮廓推断。
+- 运行方式：浏览器以内联 SVG 路径渲染，可独立平移、缩放和键盘操作；不是把一张位图放大，也不访问网络。
+- 固定边界：`georeferenced=false`、`data_crs=null`、`historical_boundary_geometry=false`；底图轮廓不参与经纬度、面积、距离、路线、命中归属或 C 层规则计算。
+- 可见署名：交互视图常驻显示作者、制作年与 CC BY 4.0；来源面板保留原题名、Commons 来源、改动说明和“不背书”声明。
 
 ## 使用边界
 
 该图是一幅 2025 年制作的元代行政区划开放绘图；文件页还说明其参考了 1330 年元代行政区划图。项目把它用作“1294 元代行政区划参考绘图”。章节年份为 1298 年，因此它只提供相近时代的宏观视觉背景，不等于 1298 年精确疆界、官方测绘或地方路线证据。
 
-界面中的“元代天下 → 江浙行省 → 宁国路 → 旌德县”文字层级依据上述《元史》条目；V0.5 的镜头中心只服务于从全国到现代杭州、宣城和旌德代表点的导航，不能用来读取历史坐标、县界、道路、距离或建筑位置。项目没有复制或再分发 CHGIS 的受限几何数据。
+界面中的“元代天下 → 江浙行省 → 宁国路 → 旌德县”文字层级依据上述《元史》条目；V0.6 把真实 WGS84 地图与 1294 历史绘图拆成两个明确模式。前者的镜头中心只服务于从全国到现代杭州、宣城和旌德代表点的导航；后者只服务于朝代视觉与史料关系点选。两者都不能用来读取元代精确坐标、县界、道路、距离或建筑位置。项目没有复制或再分发 CHGIS 的受限几何数据。

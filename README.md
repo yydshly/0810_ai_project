@@ -4,11 +4,11 @@
 
 ## 当前阶段
 
-**状态：G3-P 进行中；《字在轮上》V0.5“真实地理地图—史料行政关系—章节地点—可玩切片”试玩台已可直接打开，独立验收尚未完成。**
+**状态：G3-P 进行中；《字在轮上》V0.6“双模式朝代地图—史料行政关系—章节地点—可玩切片”试玩台已可直接打开，独立验收尚未完成。**
 
-本工作区目前用于产品目标、历史完整性、章节证据与 G3-P 测试工具。试玩台保持不联网、无外部运行依赖的静态 HTML/CSS/JS，不包含游戏引擎、外部数据服务或音频。V0.5 延续 Natural Earth/Wikidata 的离线 WGS84 地理基底与 Canvas 实时投影，并新增“元代天下”朝代入口及依据《元史》卷六十二审核的“江浙等处行中书省 → 宁国路 → 旌德县”行政关系层；两套 Kenney CC0 素材继续用于可移动、可碰撞、可近距互动的 2D 地点体验。
+本工作区目前用于产品目标、历史完整性、章节证据与 G3-P 测试工具。试玩台保持不联网、无外部运行依赖的静态 HTML/CSS/JS，不包含游戏引擎、外部数据服务或音频。V0.6 把朝代地图明确拆成两种可切换模式：其一是 Natural Earth/Wikidata 驱动、可读经纬度和比例尺的离线 WGS84 真实地理参照；其二是由 1294 年 CC BY 4.0 SVG 白名单派生的可平移、缩放与点选的元代历史绘图。后者是无 CRS 的非 GIS 视觉参考，不是 1298 年精确边界；依据《元史》卷六十二审核的“江浙等处行中书省 → 宁国路 → 旌德县”关系仍作为独立证据层。两套 Kenney CC0 素材继续用于可移动、可碰撞、可近距互动的 2D 地点体验。
 
-等待真人测试期间，[D-014](docs/governance/decision-log-cn.md)先冻结视觉生产预备；[D-015](docs/governance/decision-log-cn.md)接入 AI 背景与 D 层地点沙盘，[D-016](docs/governance/decision-log-cn.md)接入元代参考绘图与两个 CC0 游戏素材包，[D-017](docs/governance/decision-log-cn.md)把图片主地图替换为离线 WGS84 地理数据。[D-018](docs/governance/decision-log-cn.md)再把《元史》可核行政关系与杭州、宣城、旌德三个现代 Wikidata CC0 锚点接入独立图层。关系线只表达史料隶属，不是历史边界、道路、距离或行程；现代锚点也不是 1298 年省署、路署、县治或作坊坐标。许可兼容的 1298 边界 GIS 仍未找到，必须留空。完整上游包只留在 `F:\codex_resources\shanhe-zhi\`，来源、许可与哈希见[免费资源清单](docs/resources/free-resource-inventory-cn.md)。这项可见升级不改变 G3-P 待真人验收状态，也不批准引擎、三维或发布。
+等待真人测试期间，[D-014](docs/governance/decision-log-cn.md)先冻结视觉生产预备；[D-015](docs/governance/decision-log-cn.md)接入 AI 背景与 D 层地点沙盘，[D-016](docs/governance/decision-log-cn.md)接入元代参考绘图与两个 CC0 游戏素材包，[D-017](docs/governance/decision-log-cn.md)把图片主地图替换为离线 WGS84 地理数据，[D-018](docs/governance/decision-log-cn.md)再把《元史》可核行政关系与杭州、宣城、旌德三个现代 Wikidata CC0 锚点接入独立图层。[D-019](docs/governance/decision-log-cn.md)将真实地理与 1294 历史绘图分为两个交互模式，并把许可兼容的 1298 边界 GIS 三来源核查以失败关闭记录下来。关系线只表达史料隶属，不是历史边界、道路、距离或行程；现代锚点也不是 1298 年省署、路署、县治或作坊坐标；1294 绘图同样不是历史 GIS 或精确边界。完整上游包只留在 `F:\codex_resources\shanhe-zhi\`，来源、许可与哈希见[免费资源清单](docs/resources/free-resource-inventory-cn.md)。这项可见升级不改变 G3-P 待真人验收状态，也不批准引擎、三维或发布。
 
 当前已将现代档案整理者、具体历史人物视角、地图—现场—档案循环和事实/选择边界整理为可评审的故事圣经 v0.1；这项叙事基线不构成首章选择，也不推进实现阶段。
 
@@ -22,8 +22,9 @@
 
 ## 本地试玩
 
-- [直接打开《字在轮上》V0.5 真实地理地图、史料行政关系与地点试玩台](prototypes/wang-zhen-g3p/index.html)
+- [直接打开《字在轮上》V0.6 双模式朝代地图、史料行政关系与地点试玩台](prototypes/wang-zhen-g3p/index.html)
 - [本地运行与验证说明](prototypes/wang-zhen-g3p/README.md)
+- [V0.6 元代交互历史绘图实测截图](prototypes/wang-zhen-g3p/qa/v06-yuan-interactive-map.png)
 
 ## 设计文档
 

@@ -16,9 +16,19 @@
     provenancePath: "assets/maps/PROVENANCE.md",
     historicalReference: Object.freeze({
       id: "WZ-MAP-YUAN-1294-01",
+      interactiveId: "WZ-MAP-YUAN-1294-INTERACTIVE-01",
       path: "assets/maps/yuan-1294-administrative-map.svg",
       label: "1294 元代行政区划参考绘图",
+      modeId: "historical_illustration",
+      referenceYear: 1294,
+      chapterYear: 1298,
+      author: "DannamEmpire",
+      authoredYear: 2025,
+      license: "CC BY 4.0",
+      licenseDocumentPath: "assets/maps/PROVENANCE.md",
       georeferenced: false,
+      dataCrs: null,
+      historicalBoundaryGeometry: null,
     }),
   });
 

@@ -107,10 +107,36 @@
       "modification": true,
       "bytes": 1120146,
       "sha256": "ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3",
-      "runtime_change": "none; retained only as a closed optional historical illustration reference",
-      "truth_layer": "secondary historical illustration reference; not the primary map and not GIS",
+      "runtime_change": "Original SVG retained unchanged as the audited parent for a sanitized interactive derivative",
+      "truth_layer": "secondary historical illustration source; not GIS and not exact 1298 boundary evidence",
       "historical_evidence": "secondary visual reference, not an exact 1298 survey",
       "external_master_path": "F:\\codex_resources\\shanhe-zhi\\maps\\yuan-1294\\china-administrative-divisions-1294.svg"
+    },
+    {
+      "asset_id": "WZ-MAP-YUAN-1294-INTERACTIVE-01",
+      "path": "yuan-1294-interactive-vector.js",
+      "title": "Interactive local vector derivative of the 1294 Yuan historical illustration",
+      "parent_asset_id": "WZ-MAP-YUAN-1294-01",
+      "parent_sha256": "ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3",
+      "author": "DannamEmpire",
+      "source_page": "https://commons.wikimedia.org/wiki/File:China,_administrative_divisions_-_en_-_colored_(1294).svg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_redistribution": true,
+      "modification": true,
+      "bytes": 1121446,
+      "sha256": "6115e3608f859addd714abd23d16d945c8dcfbf5daed030fe12c65b5a00a06d6",
+      "runtime_change": "Build-time whitelist validation; clip id prefixed; viewBox and accessibility presentation attributes added; source geometry and labels retained; runtime applies a mild saturation/sepia/contrast filter and adds a separately sourced Jiangzhe relationship hotspot.",
+      "recipe": "prototypes/wang-zhen-g3p/tools/build-yuan-interactive-vector.mjs",
+      "sanitizer_version": "WZ-YUAN-VECTOR-BUILD-0.1",
+      "allowed_elements": ["svg", "defs", "clipPath", "rect", "g", "path", "text"],
+      "external_resource_scan": "pass: no scripts, events, images, foreignObject, use, href, data URI, doctype or entity",
+      "truth_layer": "interactive historical illustration; not GIS and not exact 1298 boundary evidence",
+      "data_crs": null,
+      "georeferenced": false,
+      "historical_boundary_geometry": false,
+      "overlay_asset_ids": ["WZ-HIST-YUAN-1298-REL-01"],
+      "overlay_drives_state": false
     }
   ]
 }
