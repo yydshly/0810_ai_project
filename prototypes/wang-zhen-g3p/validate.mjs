@@ -15,6 +15,7 @@ const files = {
   css: path.join(here, "styles.css"),
   model: path.join(here, "model.js"),
   app: path.join(here, "app.js"),
+  geoData: path.join(here, "assets", "maps", "china-geography-wgs84.js"),
   eraMapData: path.join(here, "game", "era-map-data.js"),
   eraMap: path.join(here, "game", "era-map.js"),
   worldData: path.join(here, "game", "world-data.js"),
@@ -40,19 +41,23 @@ const combined = Object.values(source).join("\n");
 
 new vm.Script(source.model, { filename: "model.js" });
 new vm.Script(source.app, { filename: "app.js" });
+new vm.Script(source.geoData, { filename: "assets/maps/china-geography-wgs84.js" });
 new vm.Script(source.eraMapData, { filename: "game/era-map-data.js" });
 new vm.Script(source.eraMap, { filename: "game/era-map.js" });
 new vm.Script(source.worldData, { filename: "game/world-data.js" });
 new vm.Script(source.game2d, { filename: "game/game-2d.js" });
 
+const geoDataContext = vm.createContext({});
+new vm.Script(source.geoData, { filename: "assets/maps/china-geography-wgs84.js" }).runInContext(geoDataContext);
+const geoData = JSON.parse(JSON.stringify(geoDataContext.ShanheGeoData));
 const eraMapData = require(files.eraMapData);
 const eraMap = require(files.eraMap);
 const worldApi = require(files.worldData);
 const game2d = require(files.game2d);
 
 assert.equal(model.VERSIONS.paperPrototype, "WZ-PAPER-0.1");
-assert.equal(model.VERSIONS.prototype, "WZ-WEB-0.3");
-assert.equal(model.VERSIONS.visualExperience, "WZ-VISUAL-0.3");
+assert.equal(model.VERSIONS.prototype, "WZ-WEB-0.4");
+assert.equal(model.VERSIONS.visualExperience, "WZ-VISUAL-0.4");
 assert.equal(model.VERSIONS.truthModel, "SHZ-TRUTH-0.1");
 assert.equal(model.VERSIONS.evidencePack, "WZ-G2E-0.1");
 assert.equal(model.VERSIONS.ruleset, "WZ-RULESET-0.1");
@@ -96,19 +101,45 @@ function verifyRecordedAsset(file, record, expected, label) {
 
 const mapManifest = JSON.parse(source.mapManifest);
 assert.equal(mapManifest.schema_version, "1.0");
-assert.equal(mapManifest.assets.length, 1, "地图清单应只包含一个运行时底图");
-const mapRecord = mapManifest.assets[0];
-assert.equal(mapRecord.asset_id, "WZ-MAP-YUAN-1294-01");
-assert.equal(mapRecord.path, "yuan-1294-administrative-map.svg");
-assert.equal(mapRecord.license, "CC BY 4.0");
-assert.equal(mapRecord.commercial_redistribution, true);
-assert.equal(mapRecord.modification, true);
-assert.match(mapRecord.license_url, /creativecommons\.org\/licenses\/by\/4\.0/);
-assert.equal(mapRecord.truth_layer, "B reference map with D navigation overlay");
-const mapAsset = path.join(here, "assets", "maps", mapRecord.path);
+assert.equal(mapManifest.assets.length, 2, "地图清单应包含真实地理主数据与历史参考绘图两项");
+const geoRecord = mapManifest.assets.find((record) => record.asset_id === "WZ-GEO-CHINA-WGS84-01");
+const referenceMapRecord = mapManifest.assets.find((record) => record.asset_id === "WZ-MAP-YUAN-1294-01");
+assert.ok(geoRecord, "地图清单缺少 WGS84 真实地理主数据");
+assert.ok(referenceMapRecord, "地图清单缺少 1294 历史参考绘图");
+assert.equal(geoRecord.path, "china-geography-wgs84.js");
+assert.equal(geoRecord.commercial_redistribution, true);
+assert.equal(geoRecord.modification, true);
+assert.equal(geoRecord.data_crs, "EPSG:4326");
+assert.equal(geoRecord.display_projection, "WebMercator");
+assert.equal(geoRecord.historical_boundary_geometry, false);
+assert.equal(geoRecord.truth_layer, "modern geographic reference; not historical boundary evidence");
+assert.equal(geoRecord.sources.length, 2, "真实地理主数据应记录 Natural Earth 与 Wikidata 两类来源");
+assert.deepEqual(
+  geoRecord.sources.map((record) => record.license),
+  ["Public Domain", "CC0 1.0"],
+);
+assert.equal(geoRecord.external_sources.length, 4, "真实地理主数据应记录四项外部原始来源与哈希");
+assert.ok(geoRecord.external_sources.every((record) => /^[a-f0-9]{64}$/.test(record.sha256)));
+verifyRecordedAsset(
+  files.geoData,
+  geoRecord,
+  {
+    bytes: 345813,
+    sha256: "3b89bb904823385c1b308ba6b66fd549a66948a6a5f8fe43f9f92d13de774262",
+  },
+  "中国 WGS84 地理数据",
+);
+
+assert.equal(referenceMapRecord.path, "yuan-1294-administrative-map.svg");
+assert.equal(referenceMapRecord.license, "CC BY 4.0");
+assert.equal(referenceMapRecord.commercial_redistribution, true);
+assert.equal(referenceMapRecord.modification, true);
+assert.match(referenceMapRecord.license_url, /creativecommons\.org\/licenses\/by\/4\.0/);
+assert.equal(referenceMapRecord.truth_layer, "secondary historical illustration reference; not the primary map and not GIS");
+const referenceMapAsset = path.join(here, "assets", "maps", referenceMapRecord.path);
 const mapBytes = verifyRecordedAsset(
-  mapAsset,
-  mapRecord,
+  referenceMapAsset,
+  referenceMapRecord,
   {
     bytes: 1120146,
     sha256: "ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3",
@@ -119,15 +150,76 @@ const mapSvg = mapBytes.toString("utf8");
 assert.match(mapSvg, /<svg\b/i, "地图文件不是 SVG");
 assert.doesNotMatch(mapSvg, /<script\b|javascript:/i, "地图 SVG 含可执行脚本");
 for (const marker of [
-  mapRecord.asset_id,
+  geoRecord.asset_id,
+  geoRecord.sha256,
+  "WGS84 / EPSG:4326",
+  "Web Mercator",
+  "32 个现代省级多边形",
+  "149 条主要河流",
+  "不是截图或图片缩放",
+  referenceMapRecord.asset_id,
   "CC BY 4.0",
-  mapRecord.sha256,
+  referenceMapRecord.sha256,
   "1,120,146 bytes",
-  "1294 元代行政区划参考图",
+  "1294 元代行政区划参考绘图",
   "不等于 1298 年精确疆界",
 ]) {
   assert.ok(source.mapProvenance.includes(marker), `地图来源记录缺少：${marker}`);
 }
+
+assert.equal(geoData.schemaVersion, "1.0");
+assert.equal(geoData.datasetId, "WZ-GEO-CHINA-WGS84-01");
+assert.equal(geoData.dataCrs, "EPSG:4326");
+assert.equal(geoData.displayProjection, "WebMercator");
+assert.deepEqual(geoData.bounds, [72, 16, 136, 55]);
+assert.equal(geoData.historicalBoundary.year, 1298);
+assert.equal(geoData.historicalBoundary.geometryAvailable, false, "不得伪造 1298 元代边界 GIS");
+assert.match(geoData.historicalBoundary.reason, /No verified commercially redistributable Yuan boundary GIS/);
+assert.equal(geoData.chinaLand.type, "MultiPolygon");
+assert.equal(geoData.modernProvinces.length, 32, "真实地理数据必须包含 32 个现代省级要素");
+assert.equal(new Set(geoData.modernProvinces.map((province) => province.name)).size, 32, "现代省级要素名称必须唯一");
+assert.ok(geoData.modernProvinces.every((province) => province.geometry && province.label.length === 2));
+assert.equal(geoData.rivers.length, 149, "真实地理数据必须包含 149 条河流要素");
+assert.ok(geoData.rivers.every((river) => river.geometry && Number.isFinite(river.rank)));
+assert.equal(geoData.places.length, 1, "当前真实地图只能包含已审计的现代旌德参照点");
+assert.deepEqual(geoData.places[0], {
+  id: "WZ-GEO-PLACE-JINGDE-MODERN-01",
+  name: "现代旌德县代表点",
+  coordinates: [118.53795, 30.2928],
+  sourceId: "Wikidata Q1198008/P625",
+  historicalClaim: false,
+  historicalSite: false,
+});
+
+let geographicCoordinateCount = 0;
+function verifyWgs84Coordinates(value, label) {
+  if (!Array.isArray(value)) return;
+  if (value.length >= 2 && typeof value[0] === "number" && typeof value[1] === "number") {
+    assert.ok(Number.isFinite(value[0]) && value[0] >= -180 && value[0] <= 180, `${label} 经度越界`);
+    assert.ok(Number.isFinite(value[1]) && value[1] >= -90 && value[1] <= 90, `${label} 纬度越界`);
+    geographicCoordinateCount += 1;
+    return;
+  }
+  value.forEach((item) => verifyWgs84Coordinates(item, label));
+}
+verifyWgs84Coordinates(geoData.chinaLand.coordinates, "中国陆地");
+geoData.modernProvinces.forEach((province) => {
+  verifyWgs84Coordinates(province.geometry.coordinates, `现代省级要素 ${province.name}`);
+  verifyWgs84Coordinates(province.label, `现代省级标签 ${province.name}`);
+});
+geoData.rivers.forEach((river, index) => verifyWgs84Coordinates(river.geometry.coordinates, `河流 ${index + 1}`));
+geoData.places.forEach((place) => verifyWgs84Coordinates(place.coordinates, `地点 ${place.id}`));
+assert.ok(geographicCoordinateCount > 1000, "WGS84 地理数据坐标数量异常");
+
+assert.equal(typeof eraMap.projectWorld, "function", "地图必须导出 Web Mercator 投影 API");
+assert.equal(typeof eraMap.unprojectWorld, "function", "地图必须导出 Web Mercator 反投影 API");
+for (const coordinate of [[0, 0], [118.53795, 30.2928], [72, 55], [136, 16]]) {
+  const projected = eraMap.projectWorld(coordinate[0], coordinate[1]);
+  const restored = eraMap.unprojectWorld(projected[0], projected[1]);
+  assert.ok(Math.abs(restored[0] - coordinate[0]) < 1e-9, `投影往返经度漂移：${coordinate}`);
+  assert.ok(Math.abs(restored[1] - coordinate[1]) < 1e-9, `投影往返纬度漂移：${coordinate}`);
+}
+assert.notEqual(eraMap.projectWorld(0, 45)[1], 0.375, "纬度映射不得退化为等距图片坐标");
 
 const gameManifest = JSON.parse(source.gameManifest);
 assert.equal(gameManifest.schema_version, "1.0");
@@ -244,10 +336,14 @@ assert.throws(() => model.applyC01(model.initialState(), "BAD-INPUT", "WZ-C01-A"
 assert.throws(() => model.applyC01(model.initialState(), "WZ-INPUT-01", "BAD-C01"));
 assert.throws(() => model.applyC02(model.initialState(), "BAD-C02"));
 
-assert.equal(eraMapData.MAP.id, "WZ-MAP-YUAN-1294-01");
+assert.equal(eraMapData.MAP.id, "WZ-GEO-MAP-01");
 assert.equal(eraMapData.MAP.chapterYear, 1298);
-assert.equal(eraMapData.MAP.path, "assets/maps/yuan-1294-administrative-map.svg");
-assert.equal(eraMapData.MAP.license, "CC BY 4.0");
+assert.equal(eraMapData.MAP.baseDatasetId, "WZ-GEO-CHINA-WGS84-01");
+assert.equal(eraMapData.MAP.dataCrs, "EPSG:4326");
+assert.equal(eraMapData.MAP.displayProjection, "WebMercator");
+assert.equal(eraMapData.MAP.historicalReference.id, "WZ-MAP-YUAN-1294-01");
+assert.equal(eraMapData.MAP.historicalReference.path, "assets/maps/yuan-1294-administrative-map.svg");
+assert.equal(eraMapData.MAP.historicalReference.georeferenced, false);
 assert.deepEqual(
   eraMapData.STAGES.map((stage) => stage.id),
   ["yuan", "jiangzhe", "ningguo", "jingde"],
@@ -258,10 +354,23 @@ assert.deepEqual(
   ["元代天下", "江浙行省", "宁国路", "旌德县"],
   "元代地图必须保留四级中文定位",
 );
-assert.ok(eraMapData.STAGES.every((stage) => stage.scale > 0));
+assert.ok(eraMapData.STAGES.every((stage) => stage.zoom > 0));
+assert.ok(eraMapData.STAGES.every((stage) => (
+  Array.isArray(stage.center) &&
+  stage.center.length === 2 &&
+  stage.center[0] >= -180 && stage.center[0] <= 180 &&
+  stage.center[1] >= -90 && stage.center[1] <= 90
+)));
+assert.equal(eraMapData.STAGES.at(-1).locationMode, "modern_reference_point");
+assert.deepEqual(eraMapData.DEFAULT_LAYERS, { graticule: true, rivers: true, modernProvinces: true });
 assert.equal(typeof eraMap.mount, "function", "地图必须导出 mount API");
 for (const marker of [
   "focusStage",
+  "project",
+  "unproject",
+  "drawLand",
+  "drawRivers",
+  "drawModernProvinces",
   "data-map-stage",
   "data-map-action=\"enter\"",
   "onReadyToEnter",
@@ -334,8 +443,14 @@ for (const label of [
   "C｜假设推演·非史实记载",
   "D｜抽象表现·非复原",
   "D｜AI 生成叙事背景·非史实复原",
-  "B｜1294 元代行政区划参考图",
-  "D｜章节定位叠层·非历史坐标",
+  "地理基底｜真实 WGS84 矢量",
+  "历史层｜1298 边界数据缺口",
+  "真实经纬度地图",
+  "WGS84 / EPSG:4326",
+  "Web Mercator",
+  "现代省界参照",
+  "1294 历史参考绘图（非 GIS）",
+  "未绘制元代边界",
   "可玩地点切片",
   "D 层可玩抽象",
   "不是史实证据",
@@ -372,6 +487,7 @@ assert.match(source.html, /name="viewport"/);
 assert.match(source.html, /<link rel="stylesheet" href="game\/era-map\.css">/);
 assert.match(source.html, /<link rel="stylesheet" href="game\/game-2d\.css">/);
 assert.match(source.html, /<script src="model\.js" defer><\/script>/);
+assert.match(source.html, /<script src="assets\/maps\/china-geography-wgs84\.js" defer><\/script>/);
 assert.match(source.html, /<script src="game\/era-map-data\.js" defer><\/script>/);
 assert.match(source.html, /<script src="game\/era-map\.js" defer><\/script>/);
 assert.match(source.html, /<script src="game\/world-data\.js" defer><\/script>/);
@@ -379,6 +495,7 @@ assert.match(source.html, /<script src="game\/game-2d\.js" defer><\/script>/);
 assert.match(source.html, /<script src="app\.js" defer><\/script>/);
 const expectedScriptOrder = [
   'src="model.js"',
+  'src="assets/maps/china-geography-wgs84.js"',
   'src="game/era-map-data.js"',
   'src="game/era-map.js"',
   'src="game/world-data.js"',
@@ -393,10 +510,14 @@ for (const scriptMarker of expectedScriptOrder) {
 }
 assert.match(source.css, /screen\[data-step="P00"\]/);
 assert.match(source.css, /wz-d-archive-workbench-hero-v01\.png/);
-assert.match(source.eraMapCss, /\.era-map__viewport/);
+assert.match(source.eraMapCss, /\.geo-map__viewport/);
 assert.match(source.game2dCss, /\.town-game__canvas/);
 assert.match(source.app, /window\.ShanheEraMap\.mount/);
 assert.match(source.app, /window\.ShanheTownGame\.mount/);
+assert.match(source.eraMap, /<canvas data-map-canvas\b/, "真实地图主视口必须由 Canvas 渲染");
+assert.doesNotMatch(source.eraMap, /<img[^>]+data-map-canvas\b/i, "真实地图主视口不得退化为图片");
+assert.match(source.eraMap, /<details class="geo-map__reference">[\s\S]*<img src="/i, "历史 SVG 只能作为折叠参考绘图");
+assert.doesNotMatch(source.app, /<img[^>]+(?:era-map|data-map-viewport)/i, "P00 主地图不得由 app.js 直接输出图片");
 assert.match(source.app, /const PLACE_TABLEAU = \[/);
 assert.match(source.app, /PLACE_TABLEAU\.map\(placeNode\)/);
 assert.match(source.app, /Object\.keys\(PLACE_BY_ACTION\)/);
@@ -458,7 +579,6 @@ assert.ok(!/animationend|transitionend/.test(source.app), "业务结算不得依
 assert.match(source.css, /prefers-reduced-motion:\s*reduce/);
 
 const forbiddenPatterns = [
-  /https?:\/\//i,
   /\bfetch\s*\(/,
   /XMLHttpRequest/,
   /WebSocket/,
@@ -478,6 +598,7 @@ const runtimeSource = [
   source.eraMapCss,
   source.game2dCss,
   source.model,
+  source.geoData,
   source.eraMapData,
   source.eraMap,
   source.worldData,
@@ -487,6 +608,24 @@ const runtimeSource = [
 for (const pattern of forbiddenPatterns) {
   assert.ok(!pattern.test(runtimeSource), `发现禁止的外部或持久化能力：${pattern}`);
 }
+const runtimeSourceWithoutEmbeddedProvenance = [
+  source.html,
+  source.css,
+  source.eraMapCss,
+  source.game2dCss,
+  source.model,
+  source.eraMapData,
+  source.eraMap,
+  source.worldData,
+  source.game2d,
+  source.app,
+].join("\n");
+assert.ok(!/https?:\/\//i.test(runtimeSourceWithoutEmbeddedProvenance), "运行界面源码不得请求或链接外部资源");
+assert.deepEqual(
+  Array.from(source.geoData.matchAll(/https?:\/\/[^"\\]+/g), (match) => match[0]),
+  ["https://www.naturalearthdata.com/", "https://www.wikidata.org/wiki/Q1198008"],
+  "地理数据只能内嵌已审计来源 URL，不得包含运行时外链",
+);
 assert.ok(!runtimeSource.includes("�"), "运行源码含 UTF-8 替换字符");
 
 const linkPattern = /(?:src|href)="([^"]+)"/g;
@@ -516,7 +655,8 @@ console.log("规则矩阵：8/8 组合通过");
 console.log("必测路径：P-A、P-B 通过");
 console.log("固定史实：A 快照 SHA-256 通过");
 console.log("静态边界：P00–P10、四层标签、匿名记录与相对资源通过");
-console.log("时代地图：元代四级定位、CC BY 4.0 来源记录与 SVG 哈希通过");
+console.log("真实地图：WGS84 坐标、Web Mercator 往返、32 省/149 河流与 Canvas 主视口通过");
+console.log("历史参考：元代四级关系、CC BY 4.0 来源记录与 SVG 哈希通过");
 console.log("游戏资源：2/2 CC0 PNG、许可清单与哈希通过");
 console.log("地点探索：Canvas 移动/碰撞、4/4 近距触发与规则隔离通过");
 console.log("网络/依赖：未发现外链、网络 API、持久化存储或模块依赖");

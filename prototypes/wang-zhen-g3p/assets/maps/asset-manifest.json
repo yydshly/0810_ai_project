@@ -3,6 +3,54 @@
   "recorded_at": "2026-08-10",
   "assets": [
     {
+      "asset_id": "WZ-GEO-CHINA-WGS84-01",
+      "path": "china-geography-wgs84.js",
+      "title": "Offline China geographic base for chapter E",
+      "sources": [
+        {
+          "name": "Natural Earth Vector",
+          "version": "5.1.1 (rivers theme 5.0.0)",
+          "source_page": "https://www.naturalearthdata.com/",
+          "license": "Public Domain",
+          "license_url": "https://www.naturalearthdata.com/about/terms-of-use/"
+        },
+        {
+          "name": "Wikidata Q1198008/P625",
+          "revision": 2439098613,
+          "source_page": "https://www.wikidata.org/wiki/Q1198008",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "commercial_redistribution": true,
+      "modification": true,
+      "bytes": 345813,
+      "sha256": "3b89bb904823385c1b308ba6b66fd549a66948a6a5f8fe43f9f92d13de774262",
+      "data_crs": "EPSG:4326",
+      "display_projection": "WebMercator",
+      "runtime_change": "Filtered to China land, 32 modern provinces, 149 major rivers and one modern Jingde reference point; simplified and rounded by tools/build-geodata.py",
+      "truth_layer": "modern geographic reference; not historical boundary evidence",
+      "historical_boundary_geometry": false,
+      "external_sources": [
+        {
+          "path": "F:\\codex_resources\\shanhe-zhi\\sources\\maps\\natural-earth\\v5.1.1\\original\\ne_10m_admin_0_countries_chn.geojson",
+          "sha256": "a13bf5f310fde87bc0a5f994f8ce9bd706cc198d8ee37d221e61c2546b945372"
+        },
+        {
+          "path": "F:\\codex_resources\\shanhe-zhi\\sources\\maps\\natural-earth\\v5.1.1\\original\\ne_10m_admin_1_states_provinces.geojson",
+          "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+        },
+        {
+          "path": "F:\\codex_resources\\shanhe-zhi\\sources\\maps\\natural-earth\\v5.1.1\\original\\ne_10m_rivers_lake_centerlines.geojson",
+          "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a"
+        },
+        {
+          "path": "F:\\codex_resources\\shanhe-zhi\\sources\\maps\\wikidata\\Q1198008\\2026-08-10\\Q1198008-rev2439098613.json",
+          "sha256": "22bc9b0424899ee19d54ae9ef5497c39d7b2c58955d618040c5dffedf45e2d98"
+        }
+      ]
+    },
+    {
       "asset_id": "WZ-MAP-YUAN-1294-01",
       "path": "yuan-1294-administrative-map.svg",
       "title": "China, administrative divisions - en - colored (1294)",
@@ -15,8 +63,8 @@
       "modification": true,
       "bytes": 1120146,
       "sha256": "ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3",
-      "runtime_change": "none; chapter navigation markers are separate HTML overlays",
-      "truth_layer": "B reference map with D navigation overlay",
+      "runtime_change": "none; retained only as a closed optional historical illustration reference",
+      "truth_layer": "secondary historical illustration reference; not the primary map and not GIS",
       "historical_evidence": "secondary visual reference, not an exact 1298 survey",
       "external_master_path": "F:\\codex_resources\\shanhe-zhi\\maps\\yuan-1294\\china-administrative-divisions-1294.svg"
     }

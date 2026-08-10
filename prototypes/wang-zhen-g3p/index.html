@@ -8,10 +8,10 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self' data: blob:; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
     >
-    <title>《字在轮上》V0.3 元代地图与地点试玩台</title>
+    <title>《字在轮上》V0.4 真实地理地图与地点试玩台</title>
     <meta
       name="description"
-      content="《山河志》王祯木活字 G3-P 元代地图、可玩地点与流程试玩台。"
+      content="《山河志》王祯木活字 G3-P 真实经纬度地图、可玩地点与流程试玩台。"
     >
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="game/era-map.css">
@@ -106,7 +106,7 @@
             </li>
             <li>
               <a href="assets/PROVENANCE.md">
-                V0.3 视觉与游戏资源记录
+                V0.4 地理、视觉与游戏资源记录
               </a>
             </li>
           </ul>
@@ -133,7 +133,7 @@
     </main>
 
     <footer class="footer">
-      <p>WZ-WEB-0.3 · 零依赖 · 本地运行 · 不收集姓名或联系方式</p>
+      <p>WZ-WEB-0.4 · 离线真实经纬度地图 · 本地运行 · 不收集姓名或联系方式</p>
       <p>本工具是 G3-P 测试台，不是历史复原、研究结论或公开发布版本。</p>
     </footer>
 
@@ -146,6 +146,7 @@
     </noscript>
 
     <script src="model.js" defer></script>
+    <script src="assets/maps/china-geography-wgs84.js" defer></script>
     <script src="game/era-map-data.js" defer></script>
     <script src="game/era-map.js" defer></script>
     <script src="game/world-data.js" defer></script>

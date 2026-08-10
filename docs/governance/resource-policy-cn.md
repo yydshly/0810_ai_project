@@ -105,4 +105,4 @@ quarantine\   来源或许可尚未确认、禁止使用的内容
 
 ## 8. 当前阶段结论
 
-当前处于 G3-P 真人验收等待期。[D-015](decision-log-cn.md)按用户明确授权，只允许将一张项目内 AI 生成图作为 V0.2 的 D 层背景并随试玩台提交；它已记录来源任务、尺寸、SHA-256、用途和误读风险。外部下载、安装、付费资源、真实地图、三维、字体和工具仍为 **0**。任何新增资源或 `VG-2` 及以后生产仍须单独决定，并更新[免费资源清单](../resources/free-resource-inventory-cn.md)。
+当前处于 G3-P 真人验收等待期。[D-015](decision-log-cn.md)批准一张项目内 AI 生成图作 V0.2 的 D 层背景；[D-016](decision-log-cn.md)批准一幅元代参考绘图和两个 CC0 游戏素材包；[D-017](decision-log-cn.md)批准 Natural Earth/Wikidata 开放数据构成 V0.4 离线 WGS84 主地图。上述资源均已记录来源、版本、许可、SHA-256、用途与误读边界，完整上游文件留在 `F:\codex_resources\shanhe-zhi\`，仓库仅保留最小运行子集。付费资源、外部工具安装、三维、字体和公开发布仍为 **0**。现代地理数据不得冒充元代边界；任何新增资源或 `VG-2` 及以后生产仍须单独决定，并更新[免费资源清单](../resources/free-resource-inventory-cn.md)。

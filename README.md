@@ -4,11 +4,11 @@
 
 ## 当前阶段
 
-**状态：G3-P 进行中；《字在轮上》V0.3“朝代地图—章节地点—可玩切片”试玩台已可直接打开，独立验收尚未完成。**
+**状态：G3-P 进行中；《字在轮上》V0.4“真实地理地图—章节地点—可玩切片”试玩台已可直接打开，独立验收尚未完成。**
 
-本工作区目前用于产品目标、历史完整性、章节证据与 G3-P 测试工具。试玩台保持不联网、无外部运行依赖的静态 HTML/CSS/JS，不包含游戏引擎、外部数据服务或音频。V0.3 在 V0.2 背景与地点沙盘基础上，加入一幅 1294 年元代行政区划 CC BY 4.0 参考图，以及 Kenney Tiny Town 1.1、Roguelike Characters 2.0 两套 CC0 素材的最小运行子集，用于可移动、可碰撞、可近距互动的 2D 地点体验。
+本工作区目前用于产品目标、历史完整性、章节证据与 G3-P 测试工具。试玩台保持不联网、无外部运行依赖的静态 HTML/CSS/JS，不包含游戏引擎、外部数据服务或音频。V0.4 已把 V0.3 的 SVG 图片主地图替换为真实经纬度地图：Natural Earth 与 Wikidata 的开放数据在本地 Canvas 中实时投影，支持平移、缩放、坐标回读、比例尺和图层开关；两套 Kenney CC0 素材继续用于可移动、可碰撞、可近距互动的 2D 地点体验。
 
-等待真人测试期间，[D-014](docs/governance/decision-log-cn.md)先冻结视觉生产预备；随后 [D-015](docs/governance/decision-log-cn.md)按用户明确授权，只把一张 AI 生成艺术背景与 D 层“书坊—水路—小镇横截面”沙盘接入 V0.2。[D-016](docs/governance/decision-log-cn.md)再按用户“对应朝代有对应朝代地图、使用真实游戏资源”的明确要求，窄授权上述元代参考图与两个 CC0 素材包的最小运行集进入 V0.3。地图底图属于 B 层时代参考，聚焦位置属于 D 层导航；人物、建筑和地景素材全部属于 D 层游戏抽象，均不构成 1298 年精确疆界、地点或现场复原。完整上游包只留在 `F:\codex_resources\shanhe-zhi\`，来源、许可与哈希见[免费资源清单](docs/resources/free-resource-inventory-cn.md)。这项可见升级不改变 G3-P 待真人验收状态，也不批准引擎、三维或发布。
+等待真人测试期间，[D-014](docs/governance/decision-log-cn.md)先冻结视觉生产预备；[D-015](docs/governance/decision-log-cn.md)接入 AI 背景与 D 层地点沙盘，[D-016](docs/governance/decision-log-cn.md)接入元代参考绘图与两个 CC0 游戏素材包。[D-017](docs/governance/decision-log-cn.md)进一步把图片主地图替换为离线 WGS84 地理数据。现代省界、河流和旌德点都只作现代地理参照，不构成 1298 年疆界、县治或现场复原；元代精确边界因缺少许可兼容的可核 GIS 而明确留空。完整上游包只留在 `F:\codex_resources\shanhe-zhi\`，来源、许可与哈希见[免费资源清单](docs/resources/free-resource-inventory-cn.md)。这项可见升级不改变 G3-P 待真人验收状态，也不批准引擎、三维或发布。
 
 当前已将现代档案整理者、具体历史人物视角、地图—现场—档案循环和事实/选择边界整理为可评审的故事圣经 v0.1；这项叙事基线不构成首章选择，也不推进实现阶段。
 
@@ -22,7 +22,7 @@
 
 ## 本地试玩
 
-- [直接打开《字在轮上》V0.3 元代地图与地点试玩台](prototypes/wang-zhen-g3p/index.html)
+- [直接打开《字在轮上》V0.4 真实地理地图与地点试玩台](prototypes/wang-zhen-g3p/index.html)
 - [本地运行与验证说明](prototypes/wang-zhen-g3p/README.md)
 
 ## 设计文档

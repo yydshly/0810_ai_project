@@ -632,20 +632,20 @@
         "P00",
         "地点入口",
         "字在轮上",
-        "章节 E：元代地图 · 旌德地点 · 木活字互动切片",
+        "章节 E：真实地理地图 · 旌德地点 · 木活字互动切片",
         true,
       ) +
       '<div class="hero-status">' +
       '<span class="gate-badge">G3-P 测试中</span>' +
       '<span class="layer-tag layer-d">D｜AI 生成叙事背景·非史实复原</span>' +
       "</div>" +
-      '<p class="hero-copy">先从元代行政区划参考图定位章节时代与地点，再进入可操控的地点切片。你不是王祯，也不替历史人物作证。</p>' +
+      '<p class="hero-copy">先在真实经纬度地图上定位中国、皖南与现代旌德参照点，再沿有史料依据的元代行政关系进入地点切片。你不是王祯，也不替历史人物作证。</p>' +
       '<section class="era-entry" aria-labelledby="era-entry-title">' +
-      '<div class="era-entry__heading"><div><span class="eyebrow">朝代地图入口</span><h2 id="era-entry-title">元代 · 1298 年章节定位</h2></div>' +
-      '<div class="era-entry__labels"><span class="layer-tag layer-b">B｜开放历史地图参考</span><span class="layer-tag layer-d">D｜章节导航叠层·非历史坐标</span></div></div>' +
-      '<div id="era-map-root" class="era-map-mount"><p>正在装载本地元代地图资源……</p></div>' +
-      '<p class="era-entry__boundary"><strong>边界：</strong>底图是 1294 年元代行政区划的现代开放绘图，用于 1298 年章节时代背景；“江浙行省—宁国路—旌德县”聚焦标记为章节导航近似位置，不等于 1298 年精确疆界或地方测绘。</p>' +
-      '<button class="button button-secondary" type="button" data-action="enter-town">跳过镜头引导，直接进入地点切片</button>' +
+      '<div class="era-entry__heading"><div><span class="eyebrow">真实地理地图入口</span><h2 id="era-entry-title">元代 · 1298 年章节定位</h2></div>' +
+      '<div class="era-entry__labels"><span class="layer-tag layer-b">B｜现代开放地理参照·真实经纬度</span><span class="layer-tag layer-d">D｜元代关系导航·非历史边界</span></div></div>' +
+      '<div id="era-map-root" class="era-map-mount"><p>正在装载本地 WGS84 矢量地图……</p></div>' +
+      '<p class="era-entry__boundary"><strong>边界：</strong>主地图由 Natural Earth 的真实经纬度矢量和 Wikidata 的现代旌德代表点绘制，可平移、缩放、读取坐标与比例尺；它不是元代疆界。项目尚无可再分发且可核验的 1298 元代边界 GIS，因此不绘制伪精确边界。1294 参考绘图只保留为可关闭的非 GIS 图解。</p>' +
+      '<button class="button button-secondary" type="button" data-action="enter-town">跳过地图引导，直接进入地点切片</button>' +
       '</section>' +
       '<section class="town-game-section" id="town-game-section" hidden aria-labelledby="town-game-title">' +
       '<div class="town-game-section__heading"><div><span class="eyebrow">可玩地点切片</span><h2 id="town-game-title">旌德 · 书坊与水路</h2></div>' +
@@ -1479,9 +1479,20 @@
           sha256: "e5ae5fc1e01b68ea4500457cc191e0961b5a845ab4fce096ba52c86be35f6dfe",
         },
         {
+          asset_id: "WZ-GEO-CHINA-WGS84-01",
+          path: "assets/maps/china-geography-wgs84.js",
+          layer: "modern_geographic_base",
+          license: "Public Domain + CC0 point metadata",
+          data_crs: "EPSG:4326",
+          renderer: "geospatial-vector",
+          historical_evidence: false,
+          historical_reconstruction: false,
+          sha256: "3b89bb904823385c1b308ba6b66fd549a66948a6a5f8fe43f9f92d13de774262",
+        },
+        {
           asset_id: "WZ-MAP-YUAN-1294-01",
           path: "assets/maps/yuan-1294-administrative-map.svg",
-          layer: "B_reference_with_D_navigation_overlay",
+          layer: "optional_historical_illustration_reference",
           license: "CC BY 4.0",
           historical_evidence: "secondary_visual_reference",
           historical_reconstruction: false,
@@ -1507,11 +1518,16 @@
         },
       ],
       era_map: {
-        map_id: "WZ-MAP-YUAN-1294-01",
-        reference_year: 1294,
+        map_id: "WZ-GEO-MAP-01",
+        dataset_id: "WZ-GEO-CHINA-WGS84-01",
+        data_crs: "EPSG:4326",
+        display_projection: "WebMercator",
+        renderer: "geospatial-vector",
+        historical_reference_map_id: "WZ-MAP-YUAN-1294-01",
         chapter_year: 1298,
         route_labels: ["元代天下", "江浙行省", "宁国路", "旌德县"],
-        navigation_layer: "D",
+        modern_geographic_reference: true,
+        historical_boundary_geometry_available: false,
         exact_historical_coordinates: false,
         alters_fixed_history: false,
         alters_scenario_input: false,
