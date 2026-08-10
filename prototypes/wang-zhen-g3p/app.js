@@ -339,6 +339,18 @@
       '<span class="layer-tag layer-d">D｜界面叙述·非历史现场复原</span>' +
       "</div>" +
       '<p class="hero-copy">你将以现代档案整理者身份运行一个模型。你不是王祯，也不替历史人物作证。</p>' +
+      '<section class="place-tableau" aria-label="章节地点视觉沙盘">' +
+      '<div class="place-tableau__caption"><span class="layer-tag layer-d">D</span><strong>地点视觉沙盘</strong><span>叙事解释层 · 非 1298 年现场复原</span></div>' +
+      '<div class="place-tableau__map" aria-hidden="true">' +
+      '<span class="terrain terrain-one"></span><span class="terrain terrain-two"></span>' +
+      '<span class="waterway"></span><span class="road road-one"></span><span class="road road-two"></span>' +
+      '<button class="place-node place-node--workshop" type="button" data-action="place-workshop"><b>书坊</b><small>木活字</small></button>' +
+      '<button class="place-node place-node--market" type="button" data-action="place-market"><b>市集</b><small>纸墨与人流</small></button>' +
+      '<button class="place-node place-node--wharf" type="button" data-action="place-wharf"><b>水埠</b><small>材料来路</small></button>' +
+      '<span class="map-label map-label--field">田地</span><span class="map-label map-label--ridge">山脊</span>' +
+      '</div>' +
+      '<p class="place-tableau__hint">点击地点查看它在本章叙事中承担的作用；这些位置关系是为理解生产、流通与选择而做的抽象表达。</p>' +
+      '</section>' +
       '<div class="action-row">' +
       actionButton("先看材料怎么说", "start", "primary") +
       "</div>" +
@@ -845,6 +857,20 @@
 
   function bindStepActions() {
     bindCommonActions();
+
+    [
+      ["place-workshop", "书坊：把工艺问题放入本章的生产现场。"],
+      ["place-market", "市集：纸墨、劳力与需求在这里汇集。"],
+      ["place-wharf", "水埠：材料与信息通过水路进入聚落。"],
+    ].forEach(function (entry) {
+      const place = screen.querySelector('[data-action="' + entry[0] + '"]');
+      if (place) {
+        place.addEventListener("click", function () {
+          recordEvent("place_tableau_opened", { place_id: entry[0], layer: "D" });
+          showToast(entry[1] + " 这是叙事视觉层，不是现场复原。");
+        });
+      }
+    });
 
     const start = screen.querySelector('[data-action="start"]');
     if (start) {

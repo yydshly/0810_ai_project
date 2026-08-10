@@ -396,6 +396,74 @@ a:hover {
   font-size: 18px;
 }
 
+.place-tableau {
+  margin: 28px 0 6px;
+  overflow: hidden;
+  border: 1px solid #3f5360;
+  border-radius: 18px;
+  background: #142832;
+  box-shadow: 0 22px 44px rgba(16, 32, 40, 0.2);
+  color: #eef1e9;
+}
+
+.place-tableau__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(6, 18, 25, 0.66);
+  font-size: 12px;
+}
+
+.place-tableau__caption span:last-child { color: #c8d3d0; }
+
+.place-tableau__map {
+  position: relative;
+  min-height: 310px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(140deg, rgba(229, 204, 145, .18), transparent 42%),
+    linear-gradient(45deg, #263f37 0 35%, #516a44 35% 57%, #2e5a60 57% 100%);
+}
+
+.place-tableau__map::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("assets/wz-d-archive-workbench-hero-v01.png");
+  background-position: center;
+  background-size: cover;
+  opacity: .23;
+  content: "";
+  mix-blend-mode: screen;
+}
+
+.place-tableau__map::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 36px), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 36px);
+  content: "";
+  pointer-events: none;
+}
+
+.terrain { position: absolute; z-index: 1; border-radius: 55% 45% 35% 65%; background: linear-gradient(160deg, #809455, #31482d); opacity: .95; transform: rotate(-16deg); }
+.terrain-one { width: 54%; height: 48%; left: -9%; top: -16%; }
+.terrain-two { width: 43%; height: 44%; right: -8%; bottom: -18%; background: linear-gradient(140deg, #657c4d, #294139); }
+.waterway { position: absolute; z-index: 2; width: 17%; height: 130%; left: 46%; top: -18%; border: 10px solid rgba(125, 205, 205, .66); border-radius: 50%; transform: rotate(23deg); box-shadow: 0 0 16px rgba(134, 226, 224, .25); }
+.road { position: absolute; z-index: 3; height: 8px; border-radius: 99px; background: #d7bf86; box-shadow: 0 0 0 2px rgba(58,43,23,.2); transform-origin: left; }
+.road-one { width: 47%; left: 14%; top: 56%; transform: rotate(-14deg); }
+.road-two { width: 38%; left: 47%; top: 45%; transform: rotate(30deg); }
+
+.place-node { position: absolute; z-index: 5; display: grid; gap: 1px; min-width: 86px; padding: 9px 11px; border: 1px solid rgba(250,239,204,.7); border-radius: 10px; background: rgba(27,37,31,.86); color: #fff5d6; text-align: left; cursor: pointer; box-shadow: 0 8px 18px rgba(0,0,0,.24); transition: transform 160ms ease, background 160ms ease; }
+.place-node:hover, .place-node:focus-visible { background: #7c5525; transform: translateY(-3px) scale(1.03); }
+.place-node b { font-size: 15px; }.place-node small { color: #dde6d7; font-size: 11px; }
+.place-node--workshop { left: 19%; top: 37%; }.place-node--market { right: 18%; top: 28%; }.place-node--wharf { left: 52%; bottom: 15%; }
+.map-label { position: absolute; z-index: 4; color: rgba(242,246,220,.78); font-size: 12px; letter-spacing: .16em; }.map-label--field { left: 14%; bottom: 13%; }.map-label--ridge { right: 13%; top: 14%; }
+.place-tableau__hint { margin: 0; padding: 12px 16px 14px; color: #d6dfd8; font-size: 13px; background: rgba(6,18,25,.78); }
+
 .hero-status {
   display: flex;
   flex-wrap: wrap;
