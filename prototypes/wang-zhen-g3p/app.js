@@ -182,6 +182,11 @@
         clueIds: [],
         activePlaceId: null,
       },
+      historicalRelationExploration: {
+        viewedNodeIds: [],
+        viewedRelationIds: [],
+        sourceIds: [],
+      },
       choiceC01: null,
       choiceC02: null,
       closureDone: false,
@@ -615,6 +620,23 @@
     const mapRoot = screen.querySelector("#era-map-root");
     if (mapRoot && window.ShanheEraMap) {
       activeEraMapController = window.ShanheEraMap.mount(mapRoot, {
+        onHistoricalNodeViewed: function (payload) {
+          const exploration = session.historicalRelationExploration;
+          if (exploration.viewedNodeIds.includes(payload.nodeId)) return;
+          exploration.viewedNodeIds.push(payload.nodeId);
+          payload.relationIds.forEach(function (relationId) {
+            if (!exploration.viewedRelationIds.includes(relationId)) exploration.viewedRelationIds.push(relationId);
+          });
+          if (!exploration.sourceIds.includes(payload.sourceId)) exploration.sourceIds.push(payload.sourceId);
+          recordEvent("historical_relation_viewed", {
+            node_id: payload.nodeId,
+            relation_ids: payload.relationIds.slice(),
+            source_id: payload.sourceId,
+            anchor_qid: payload.anchorQid,
+            historical_coordinate_claim: false,
+            gate_effect: "none",
+          });
+        },
         onReadyToEnter: function () {
           showTownGame();
           const section = screen.querySelector("#town-game-section");
@@ -632,17 +654,17 @@
         "P00",
         "地点入口",
         "字在轮上",
-        "章节 E：真实地理地图 · 旌德地点 · 木活字互动切片",
+        "章节 E：真实地理地图 · 元代史料关系 · 旌德地点切片",
         true,
       ) +
       '<div class="hero-status">' +
       '<span class="gate-badge">G3-P 测试中</span>' +
       '<span class="layer-tag layer-d">D｜AI 生成叙事背景·非史实复原</span>' +
       "</div>" +
-      '<p class="hero-copy">先在真实经纬度地图上定位中国、皖南与现代旌德参照点，再沿有史料依据的元代行政关系进入地点切片。你不是王祯，也不替历史人物作证。</p>' +
+      '<p class="hero-copy">先在真实经纬度地图上查看《元史》可证的江浙行省—宁国路—旌德县关系节点，再沿现代地理锚点进入地点切片。节点连线不是边界、道路或距离。你不是王祯，也不替历史人物作证。</p>' +
       '<section class="era-entry" aria-labelledby="era-entry-title">' +
       '<div class="era-entry__heading"><div><span class="eyebrow">真实地理地图入口</span><h2 id="era-entry-title">元代 · 1298 年章节定位</h2></div>' +
-      '<div class="era-entry__labels"><span class="layer-tag layer-b">B｜现代开放地理参照·真实经纬度</span><span class="layer-tag layer-d">D｜元代关系导航·非历史边界</span></div></div>' +
+      '<div class="era-entry__labels"><span class="layer-tag layer-a">A｜《元史》行政关系</span><span class="layer-tag layer-b">B｜现代开放地理锚点</span><span class="layer-tag layer-d">D｜连线表现·非边界路线</span></div></div>' +
       '<div id="era-map-root" class="era-map-mount"><p>正在装载本地 WGS84 矢量地图……</p></div>' +
       '<p class="era-entry__boundary"><strong>边界：</strong>主地图由 Natural Earth 的真实经纬度矢量和 Wikidata 的现代旌德代表点绘制，可平移、缩放、读取坐标与比例尺；它不是元代疆界。项目尚无可再分发且可核验的 1298 元代边界 GIS，因此不绘制伪精确边界。1294 参考绘图只保留为可关闭的非 GIS 图解。</p>' +
       '<button class="button button-secondary" type="button" data-action="enter-town">跳过地图引导，直接进入地点切片</button>' +
@@ -1499,6 +1521,16 @@
           sha256: "ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3",
         },
         {
+          asset_id: "WZ-HIST-YUAN-1298-REL-01",
+          path: "assets/maps/yuan-admin-relations-1298.js",
+          layer: "historical_administrative_relation_plus_modern_anchor",
+          license: "Public-domain historical text + CC0 point metadata",
+          historical_evidence: "administrative relationship only",
+          historical_boundary_geometry: false,
+          exact_historical_coordinates: false,
+          sha256: "41bff3a4fa456c7e4953a98f013146dab08022fbce40640d88c5e5c6f556e967",
+        },
+        {
           asset_id: "WZ-GAME-TINY-TOWN-01",
           path: "assets/game/tiny-town-1.1/tilemap_packed.png",
           layer: "D",
@@ -1524,11 +1556,17 @@
         display_projection: "WebMercator",
         renderer: "geospatial-vector",
         historical_reference_map_id: "WZ-MAP-YUAN-1294-01",
+        historical_relation_layer_id: "WZ-HIST-YUAN-1298-REL-01",
         chapter_year: 1298,
         route_labels: ["元代天下", "江浙行省", "宁国路", "旌德县"],
         modern_geographic_reference: true,
         historical_boundary_geometry_available: false,
         exact_historical_coordinates: false,
+        relation_semantics: "administrative_relation_not_boundary_route_or_distance",
+        viewed_history_node_ids: session.historicalRelationExploration.viewedNodeIds.slice(),
+        viewed_history_relation_ids: session.historicalRelationExploration.viewedRelationIds.slice(),
+        history_source_ids: session.historicalRelationExploration.sourceIds.slice(),
+        gate_effect: "none",
         alters_fixed_history: false,
         alters_scenario_input: false,
         alters_ruleset: false,

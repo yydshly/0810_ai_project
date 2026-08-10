@@ -30,22 +30,25 @@
       center: Object.freeze([105.0, 35.0]),
       zoom: 3.15,
       locationMode: "historical_relation",
+      historyNodeId: null,
     }),
     Object.freeze({
       id: "jiangzhe",
       label: "江浙行省",
-      detail: "历史行政关系；不绘伪精确边界",
-      center: Object.freeze([119.0, 29.3]),
-      zoom: 4.8,
-      locationMode: "historical_relation",
+      detail: "《元史》关系；现代杭州锚点",
+      center: Object.freeze([120.1675, 30.25]),
+      zoom: 5.6,
+      locationMode: "modern_geographic_anchor",
+      historyNodeId: "WZ-HIST-NODE-JIANGZHE",
     }),
     Object.freeze({
       id: "ningguo",
       label: "宁国路",
-      detail: "皖南现代地理参照",
-      center: Object.freeze([118.75, 30.75]),
+      detail: "《元史》关系；现代宣城锚点",
+      center: Object.freeze([118.75178, 30.94751]),
       zoom: 6.75,
-      locationMode: "modern_geographic_context",
+      locationMode: "modern_geographic_anchor",
+      historyNodeId: "WZ-HIST-NODE-NINGGUO",
     }),
     Object.freeze({
       id: "jingde",
@@ -54,6 +57,7 @@
       center: Object.freeze([118.53795, 30.2928]),
       zoom: 8.2,
       locationMode: "modern_reference_point",
+      historyNodeId: "WZ-HIST-NODE-JINGDE",
     }),
   ]);
 
@@ -61,6 +65,7 @@
     graticule: true,
     rivers: true,
     modernProvinces: true,
+    historicalRelations: true,
   });
 
   return Object.freeze({ MAP: MAP, STAGES: STAGES, DEFAULT_LAYERS: DEFAULT_LAYERS });

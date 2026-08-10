@@ -2,10 +2,11 @@
   "use strict";
   const metadata = root.ShanheEraMapData || (typeof require === "function" ? require("./era-map-data.js") : null);
   const geodata = root.ShanheGeoData || null;
-  const api = factory(root, metadata, geodata);
+  const historyData = root.ShanheYuanAdminRelations || null;
+  const api = factory(root, metadata, geodata, historyData);
   if (typeof module === "object" && module.exports) module.exports = api;
   root.ShanheEraMap = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function (root, metadata, geodata) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (root, metadata, geodata, historyData) {
   "use strict";
 
   if (!metadata || !metadata.MAP || !metadata.STAGES) {
@@ -73,6 +74,7 @@
       graticule: defaultLayers.graticule !== false,
       rivers: defaultLayers.rivers !== false,
       modernProvinces: defaultLayers.modernProvinces !== false,
+      historicalRelations: Boolean(historyData) && defaultLayers.historicalRelations !== false,
     };
     let stageIndex = 0;
     let center = metadata.STAGES[0].center.slice();
@@ -84,6 +86,8 @@
     let renderFrame = 0;
     let canvasWidth = 900;
     let canvasHeight = 540;
+    let selectedHistoryNodeId = null;
+    const viewedHistoryNodeIds = new Set();
 
     rootElement.textContent = "";
     rootElement.innerHTML =
@@ -102,6 +106,7 @@
         '<div class="geo-map__body">' +
           '<div class="geo-map__viewport" data-map-viewport tabindex="0" aria-label="真实经纬度地图；可拖动、滚轮缩放或用方向键移动">' +
             '<canvas data-map-canvas role="img" aria-label="Natural Earth 中国地理矢量、现代省界、主要河流与现代旌德参照点"></canvas>' +
+            '<div class="geo-map__history-overlay" data-history-overlay aria-label="元代史料关系节点"></div>' +
             '<div class="geo-map__chapter-card" data-map-card>' +
               '<span>章节年份 1298</span><strong>元代天下</strong><small>真实地理基底 · 历史边界待证</small>' +
             '</div>' +
@@ -115,12 +120,18 @@
               '<label><input type="checkbox" data-map-layer-toggle="graticule" checked> 经纬网</label>' +
               '<label><input type="checkbox" data-map-layer-toggle="rivers" checked> 主要河流</label>' +
               '<label><input type="checkbox" data-map-layer-toggle="modernProvinces" checked> 现代省界参照</label>' +
+              '<label><input type="checkbox" data-map-layer-toggle="historicalRelations"' + (layers.historicalRelations ? ' checked' : '') + '> 元代史料关系节点</label>' +
             '</div>' +
             '<dl class="geo-map__facts">' +
               '<div><dt>坐标系</dt><dd>WGS84 / EPSG:4326</dd></div>' +
               '<div><dt>显示投影</dt><dd>Web Mercator</dd></div>' +
               '<div><dt>历史边界</dt><dd>未绘制（资料/授权缺口）</dd></div>' +
             '</dl>' +
+            '<section class="geo-map__history-panel" aria-labelledby="history-panel-title">' +
+              '<div class="geo-map__history-panel-heading"><h3 id="history-panel-title">A/B｜元代行政关系</h3><span>非边界/路线</span></div>' +
+              '<div class="geo-map__history-list" data-history-list></div>' +
+              '<article class="geo-map__history-card" data-history-card aria-live="polite"></article>' +
+            '</section>' +
             '<details class="geo-map__reference">' +
               '<summary>查看 1294 历史参考绘图（非 GIS）</summary>' +
               '<img src="' + metadata.MAP.historicalReference.path + '" alt="1294 元代行政区划参考绘图缩略图">' +
@@ -144,6 +155,9 @@
     const card = rootElement.querySelector("[data-map-card]");
     const route = rootElement.querySelector("[data-map-route]");
     const enter = rootElement.querySelector('[data-map-action="enter"]');
+    const historyOverlay = rootElement.querySelector("[data-history-overlay]");
+    const historyList = rootElement.querySelector("[data-history-list]");
+    const historyCard = rootElement.querySelector("[data-history-card]");
     const jingdePlace = geodata.places.find(function (place) {
       return place.id === "WZ-GEO-PLACE-JINGDE-MODERN-01";
     });
@@ -151,6 +165,17 @@
     route.innerHTML = metadata.STAGES.map(function (stage, index) {
       return '<button type="button" data-map-stage="' + index + '"><span>' + (index + 1) + '</span><b>' + stage.label + '</b><small>' + stage.detail + '</small></button>';
     }).join("");
+
+    if (historyData) {
+      historyOverlay.innerHTML =
+        '<button type="button" class="geo-map__history-cluster" data-history-cluster aria-label="查看三项元代史料关系节点"><b>3</b><span>元代关系节点</span></button>' +
+        historyData.nodes.map(function (node) {
+          return '<button type="button" class="geo-map__history-node" data-history-node="' + node.id + '" aria-label="查看' + node.label + '史料关系"><span aria-hidden="true"></span><b>' + node.label + '</b></button>';
+        }).join("");
+      historyList.innerHTML = historyData.nodes.map(function (node) {
+        return '<button type="button" data-history-node="' + node.id + '"><b>' + node.label + '</b><small>' + node.modernAnchor.label + '｜现代锚点</small></button>';
+      }).join("");
+    }
 
     function worldSize() {
       return TILE_SIZE * Math.pow(2, zoom);
@@ -299,8 +324,114 @@
       context.restore();
     }
 
+    function historyNodeById(id) {
+      if (!historyData) return null;
+      return historyData.nodes.find(function (node) { return node.id === id; }) || null;
+    }
+
+    function renderHistoryCard(node) {
+      if (!historyData || !node) {
+        historyCard.innerHTML =
+          '<p><b>选择一个关系节点</b></p>' +
+          '<p>节点主张来自《元史·地理五》；地图位置只是现代城市或县域代表点。</p>' +
+          '<small>连线不表示边界、道路、距离或真实行程。</small>';
+        return;
+      }
+      historyCard.innerHTML =
+        '<span class="geo-map__history-source">史料所载｜' + node.sourceId + '</span>' +
+        '<h4>' + node.formalLabel + '</h4>' +
+        '<p>' + node.claim + '</p>' +
+        '<dl><div><dt>现代锚点</dt><dd>' + node.modernAnchor.label + ' · ' + formatCoordinate(node.modernAnchor.coordinates[0], node.modernAnchor.coordinates[1]) + '</dd></div>' +
+        '<div><dt>坐标边界</dt><dd>' + node.modernAnchor.note + '</dd></div></dl>' +
+        '<a href="assets/maps/PROVENANCE.md">查看来源与许可记录</a>' +
+        '<small>关系线不是边界、道路、距离或历史行程。</small>';
+    }
+
+    function syncHistoryControls() {
+      if (!historyData) return;
+      historyList.querySelectorAll("[data-history-node]").forEach(function (button) {
+        const active = button.dataset.historyNode === selectedHistoryNodeId;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      historyOverlay.querySelectorAll("[data-history-node]").forEach(function (button) {
+        const active = button.dataset.historyNode === selectedHistoryNodeId;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    function syncHistoryOverlay() {
+      if (!historyData) return;
+      const visible = layers.historicalRelations;
+      const cluster = historyOverlay.querySelector("[data-history-cluster]");
+      const nodeButtons = Array.from(historyOverlay.querySelectorAll("[data-history-node]"));
+      if (!visible) {
+        cluster.hidden = true;
+        nodeButtons.forEach(function (button) { button.hidden = true; });
+        return;
+      }
+      if (zoom < 4.7) {
+        const average = historyData.nodes.reduce(function (result, node) {
+          result[0] += node.modernAnchor.coordinates[0] / historyData.nodes.length;
+          result[1] += node.modernAnchor.coordinates[1] / historyData.nodes.length;
+          return result;
+        }, [0, 0]);
+        const point = project(average[0], average[1]);
+        cluster.hidden = point[0] < -50 || point[0] > canvasWidth + 50 || point[1] < -50 || point[1] > canvasHeight + 50;
+        cluster.style.left = point[0] + "px";
+        cluster.style.top = point[1] + "px";
+        nodeButtons.forEach(function (button) { button.hidden = true; });
+        return;
+      }
+      cluster.hidden = true;
+      nodeButtons.forEach(function (button) {
+        const node = historyNodeById(button.dataset.historyNode);
+        const point = project(node.modernAnchor.coordinates[0], node.modernAnchor.coordinates[1]);
+        button.hidden = point[0] < -70 || point[0] > canvasWidth + 70 || point[1] < -45 || point[1] > canvasHeight + 45;
+        button.style.left = point[0] + "px";
+        button.style.top = point[1] + "px";
+      });
+    }
+
+    function drawHistoricalRelations() {
+      if (!historyData || !layers.historicalRelations || zoom < 4.7) return;
+      context.save();
+      context.lineCap = "round";
+      historyData.relations.forEach(function (relation) {
+        const from = historyNodeById(relation.from);
+        const to = historyNodeById(relation.to);
+        const fromPoint = project(from.modernAnchor.coordinates[0], from.modernAnchor.coordinates[1]);
+        const toPoint = project(to.modernAnchor.coordinates[0], to.modernAnchor.coordinates[1]);
+        context.beginPath();
+        context.moveTo(fromPoint[0], fromPoint[1]);
+        context.lineTo(toPoint[0], toPoint[1]);
+        context.strokeStyle = "rgba(7, 15, 18, 0.78)";
+        context.lineWidth = 6;
+        context.setLineDash([]);
+        context.stroke();
+        context.beginPath();
+        context.moveTo(fromPoint[0], fromPoint[1]);
+        context.lineTo(toPoint[0], toPoint[1]);
+        context.strokeStyle = "rgba(255, 204, 102, 0.9)";
+        context.lineWidth = 2;
+        context.setLineDash([8, 7]);
+        context.stroke();
+        if (zoom >= 6.1) {
+          const midpointX = (fromPoint[0] + toPoint[0]) / 2;
+          const midpointY = (fromPoint[1] + toPoint[1]) / 2;
+          context.font = "700 10px system-ui, sans-serif";
+          context.textAlign = "center";
+          context.textBaseline = "bottom";
+          context.fillStyle = "#ffe8aa";
+          context.fillText("行政隶属 · 非路线", midpointX, midpointY - 6);
+        }
+      });
+      context.restore();
+    }
+
     function drawJingdePoint() {
-      if (!jingdePlace || zoom < 4.3) return;
+      if (!jingdePlace || zoom < 4.3 || layers.historicalRelations) return;
       const point = project(jingdePlace.coordinates[0], jingdePlace.coordinates[1]);
       if (point[0] < -30 || point[0] > canvasWidth + 30 || point[1] < -30 || point[1] > canvasHeight + 30) return;
       context.save();
@@ -358,7 +489,9 @@
       drawLand();
       drawRivers();
       drawModernProvinces();
+      drawHistoricalRelations();
       drawJingdePoint();
+      syncHistoryOverlay();
       coordinateReadout.textContent = "地图中心 · " + formatCoordinate(center[0], center[1]) + " · Z" + zoom.toFixed(2);
       updateScale();
     }
@@ -380,6 +513,8 @@
     function focusStage(index, announce) {
       stageIndex = clamp(index, 0, metadata.STAGES.length - 1);
       const stage = metadata.STAGES[stageIndex];
+      const historyNode = stage.historyNodeId ? historyNodeById(stage.historyNodeId) : null;
+      selectedHistoryNodeId = historyNode ? historyNode.id : null;
       setView(stage.center, stage.zoom);
       card.innerHTML = '<span>章节年份 1298</span><strong>' + stage.label + '</strong><small>' + stage.detail + '</small>';
       route.querySelectorAll("button").forEach(function (button, buttonIndex) {
@@ -388,6 +523,23 @@
         button.setAttribute("aria-current", active ? "step" : "false");
       });
       enter.hidden = stageIndex !== metadata.STAGES.length - 1;
+      renderHistoryCard(historyNode);
+      syncHistoryControls();
+      if (announce && historyNode && !viewedHistoryNodeIds.has(historyNode.id)) {
+        viewedHistoryNodeIds.add(historyNode.id);
+        if (typeof opts.onHistoricalNodeViewed === "function") {
+          opts.onHistoricalNodeViewed({
+            nodeId: historyNode.id,
+            relationIds: historyData.relations.filter(function (relation) {
+              return relation.from === historyNode.id || relation.to === historyNode.id;
+            }).map(function (relation) { return relation.id; }),
+            sourceId: historyNode.sourceId,
+            anchorQid: historyNode.modernAnchor.qid,
+            historicalCoordinateClaim: false,
+            gateEffect: "none",
+          });
+        }
+      }
       if (announce) card.setAttribute("aria-live", "polite");
     }
 
@@ -409,6 +561,7 @@
     }
 
     function pointerDown(event) {
+      if (event.target.closest("[data-history-node], [data-history-cluster]")) return;
       dragging = true;
       pointerId = event.pointerId;
       previousPoint = [event.clientX, event.clientY];
@@ -475,6 +628,18 @@
     }
 
     function click(event) {
+      const historyCluster = event.target.closest("[data-history-cluster]");
+      if (historyCluster) {
+        focusStage(1, true);
+        return;
+      }
+      const historyNodeButton = event.target.closest("[data-history-node]");
+      if (historyNodeButton) {
+        const nodeId = historyNodeButton.dataset.historyNode;
+        const nextStageIndex = metadata.STAGES.findIndex(function (stage) { return stage.historyNodeId === nodeId; });
+        if (nextStageIndex >= 0) focusStage(nextStageIndex, true);
+        return;
+      }
       const stageButton = event.target.closest("[data-map-stage]");
       if (stageButton) {
         focusStage(Number(stageButton.dataset.mapStage), true);
@@ -493,6 +658,8 @@
           dataCrs: geodata.dataCrs,
           stageId: metadata.STAGES[stageIndex].id,
           historicalBoundaryGeometry: false,
+          historicalRelationLayerId: historyData ? historyData.datasetId : null,
+          viewedHistoryNodeIds: Array.from(viewedHistoryNodeIds),
         });
       }
     }
@@ -552,6 +719,11 @@
           stageId: metadata.STAGES[stageIndex].id,
           visibleLayerIds: Object.keys(layers).filter(function (key) { return layers[key]; }),
           historicalBoundaryGeometry: false,
+          historicalRelationLayerId: historyData ? historyData.datasetId : null,
+          historicalRelationCount: historyData ? historyData.relations.length : 0,
+          selectedHistoryNodeId: selectedHistoryNodeId,
+          viewedHistoryNodeIds: Array.from(viewedHistoryNodeIds),
+          exactHistoricalCoordinates: false,
         };
       },
     });

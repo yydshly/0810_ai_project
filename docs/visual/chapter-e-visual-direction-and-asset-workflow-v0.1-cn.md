@@ -1,8 +1,8 @@
 # 《字在轮上》视觉方向与 AI 资产工作流规范 v0.1
 
-状态：视觉生产预备基线；`VG-0` 通过文档评审，D-015—D-017 另有窄范围运行资源例外
+状态：视觉生产预备基线；`VG-0` 通过文档评审，D-015—D-018 另有窄范围运行资源例外
 
-后续状态：[D-015](../governance/decision-log-cn.md)批准 V0.2 的一张项目内 AI 生成 D 层背景与地点沙盘，[D-016](../governance/decision-log-cn.md)批准元代参考绘图与两个 CC0 游戏素材运行子集，[D-017](../governance/decision-log-cn.md)批准离线 WGS84 地理主数据。三项例外均已登记许可和哈希，不把现代地图或通用素材升级为元代证据，也不放行其他生成、下载、图生 3D、Blender 或 Unity 工作。
+后续状态：[D-015](../governance/decision-log-cn.md)批准 V0.2 的一张项目内 AI 生成 D 层背景与地点沙盘，[D-016](../governance/decision-log-cn.md)批准元代参考绘图与两个 CC0 游戏素材运行子集，[D-017](../governance/decision-log-cn.md)批准离线 WGS84 地理主数据，[D-018](../governance/decision-log-cn.md)批准《元史》行政关系与现代 Wikidata 锚点层。四项例外均已登记许可和哈希，不把现代地图、现代坐标、关系线或通用素材升级为元代边界/路线证据，也不放行其他生成、下载、图生 3D、Blender 或 Unity 工作。
 
 关联决定：[D-014](../governance/decision-log-cn.md)
 
@@ -28,7 +28,7 @@
 - 不复原 1298 年作坊、县署、器物、人物或已佚《旌德县志》；
 - 不因写实度、专业清理或 3D 化提高任何内容的史实等级。
 
-D-015—D-017 后，外部原始文件/资源包与仓库最小运行子集的实际数量、许可和哈希以[免费资源清单](../resources/free-resource-inventory-cn.md)为准；其余停止线不变。
+D-015—D-018 后，外部原始文件/资源包与仓库最小运行子集的实际数量、许可和哈希以[免费资源清单](../resources/free-resource-inventory-cn.md)为准；其余停止线不变。
 
 只有后续新决定明确批准某一最小资产、来源和生产门后，才能从 `VG-0` 进入 `VG-1`。G3-P 的真人测试结论仍须独立获得，不能由视觉完成度替代。
 

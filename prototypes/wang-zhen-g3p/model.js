@@ -12,8 +12,8 @@
   "use strict";
 
   const VERSIONS = Object.freeze({
-    prototype: "WZ-WEB-0.4",
-    visualExperience: "WZ-VISUAL-0.4",
+    prototype: "WZ-WEB-0.5",
+    visualExperience: "WZ-VISUAL-0.5",
     paperPrototype: "WZ-PAPER-0.1",
     truthModel: "SHZ-TRUTH-0.1",
     evidencePack: "WZ-G2E-0.1",

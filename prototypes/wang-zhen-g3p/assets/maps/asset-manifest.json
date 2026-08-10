@@ -51,6 +51,50 @@
       ]
     },
     {
+      "asset_id": "WZ-HIST-YUAN-1298-REL-01",
+      "path": "yuan-admin-relations-1298.js",
+      "title": "Evidence-labelled Yuan administrative relations for chapter E",
+      "sources": [
+        {
+          "name": "Yuan shi, volume 62, Geography V",
+          "source_page": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2_%28%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC%29/%E5%8D%B7062",
+          "license": "public-domain historical text; modern transcription used only as a research locator"
+        },
+        {
+          "name": "Wikidata modern place anchors",
+          "entities": ["Q4970", "Q360942", "Q1198008"],
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "commercial_redistribution": true,
+      "modification": true,
+      "bytes": 3295,
+      "sha256": "41bff3a4fa456c7e4953a98f013146dab08022fbce40640d88c5e5c6f556e967",
+      "data_crs": "EPSG:4326 for modern anchors only",
+      "runtime_change": "Historical relationships are project paraphrases tied to Yuan shi locators; modern Wikidata points are used only as anchors; built by tools/build-yuan-admin-relations.py",
+      "truth_layer": "historical administrative relationship plus modern geographic anchor",
+      "historical_boundary_geometry": false,
+      "spatial_relations_are_routes": false,
+      "external_sources": [
+        {
+          "path": "F:\\codex_resources\\shanhe-zhi\\sources\\maps\\wikidata\\history-anchors\\2026-08-10\\Q4970.json",
+          "revision": 2526611755,
+          "sha256": "41aaf1aa17b510161d7c08059f3f49e0b7cb91c2f59a3c83c87a2bdfd6e22e33"
+        },
+        {
+          "path": "F:\\codex_resources\\shanhe-zhi\\sources\\maps\\wikidata\\history-anchors\\2026-08-10\\Q360942.json",
+          "revision": 2529121288,
+          "sha256": "63ec59551daaa904bab6a2f14423998fa80c3b0e6e07367ea9f97be6d0e38e92"
+        },
+        {
+          "path": "F:\\codex_resources\\shanhe-zhi\\sources\\maps\\wikidata\\Q1198008\\2026-08-10\\Q1198008-rev2439098613.json",
+          "revision": 2439098613,
+          "sha256": "22bc9b0424899ee19d54ae9ef5497c39d7b2c58955d618040c5dffedf45e2d98"
+        }
+      ]
+    },
+    {
       "asset_id": "WZ-MAP-YUAN-1294-01",
       "path": "yuan-1294-administrative-map.svg",
       "title": "China, administrative divisions - en - colored (1294)",

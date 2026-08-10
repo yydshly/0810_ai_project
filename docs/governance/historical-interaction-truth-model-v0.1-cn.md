@@ -199,4 +199,4 @@ AI 不参与状态裁决。相同初始状态、选择和规则版本必须得�
 
 本模型把王祯木活字重新提名为首份 3–5 分钟互动切片的**纸面候选**，不是把 G2-E 的“无真实历史分支”结论改成通过。候选契约见[王祯木活字互动切片契约](../research/chapter-e-wang-zhen-interaction-contract-v0.1-cn.md)，逐步执行稿见[G3-P 纸面互动原型 v0.1](../prototypes/chapter-e-wang-zhen-paper-prototype-v0.1-cn.md)。原型成稿只允许开始独立走查，不等于门禁通过。
 
-当前除文档、规则表和纸面验收外，允许 [D-013](decision-log-cn.md) 的零依赖离线测试工具、[D-014](decision-log-cn.md) 的视觉预备文档、[D-015](decision-log-cn.md) 的 V0.2 单张 AI 生成 D 层背景与地点沙盘、[D-016](decision-log-cn.md) 的历史参考绘图与 CC0 游戏素材最小运行集，以及 [D-017](decision-log-cn.md) 的 V0.4 离线 WGS84 地理主数据。它们都必须使用同一 A/B/C/D 契约并保持门禁待定；生成视觉和现代地理数据永不升级为元代 A/B 证据。除此以外不创建引擎、正式章节工程或其他资产，不新增未经决策的图像、字体、模型或地图，也不公开发布。
+当前除文档、规则表和纸面验收外，允许 [D-013](decision-log-cn.md) 的零依赖离线测试工具、[D-014](decision-log-cn.md) 的视觉预备文档、[D-015](decision-log-cn.md) 的 V0.2 单张 AI 生成 D 层背景与地点沙盘、[D-016](decision-log-cn.md) 的历史参考绘图与 CC0 游戏素材最小运行集、[D-017](decision-log-cn.md) 的 V0.4 离线 WGS84 地理主数据，以及 [D-018](decision-log-cn.md) 的 V0.5《元史》行政关系与现代 Wikidata 锚点层。它们都必须使用同一 A/B/C/D 契约并保持门禁待定；生成视觉和现代地理数据永不升级为元代 A/B 证据，史料关系线也永不升级为历史边界、路线、距离或行程。除此以外不创建引擎、正式章节工程或其他资产，不新增未经决策的图像、字体、模型或地图，也不公开发布。
