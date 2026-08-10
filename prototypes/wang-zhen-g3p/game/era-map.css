@@ -1,0 +1,37 @@
+.era-map { background: #101d24; color: #e8ece7; }
+.era-map__toolbar, .era-map__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 11px 14px; background: #0b171d; }
+.era-map__toolbar > div:first-child { display: flex; flex-wrap: wrap; gap: 7px; }
+.era-map__truth { display: inline-flex; align-items: center; min-height: 28px; padding: 4px 8px; border: 1px solid; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.era-map__truth--b { border-color: #73a984; background: #e8f3ec; color: #214e34; }
+.era-map__truth--d { border-color: #8d7399; background: #f2edf4; color: #4f3b59; }
+.era-map__zoom { display: flex; gap: 5px; }
+.era-map__zoom button { min-width: 42px; min-height: 36px; border: 1px solid #60737b; border-radius: 8px; background: #18313b; color: #f6ecd3; cursor: pointer; }
+.era-map__viewport { position: relative; min-height: clamp(390px, 55vw, 610px); overflow: hidden; outline: none; background: radial-gradient(circle at center, #d8ccb5, #807967); cursor: grab; touch-action: none; }
+.era-map__viewport.is-dragging { cursor: grabbing; }
+.era-map__viewport::after { position: absolute; inset: 0; z-index: 3; border: 1px solid rgba(255,255,255,.16); background: linear-gradient(180deg, rgba(4,12,17,.08), transparent 65%, rgba(4,12,17,.28)); content: ""; pointer-events: none; }
+.era-map__image-layer { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform 650ms cubic-bezier(.2,.72,.22,1); will-change: transform; }
+.era-map__viewport.is-dragging .era-map__image-layer { transition: none; }
+.era-map__image-layer img { width: 100%; height: 100%; object-fit: contain; display: block; filter: saturate(.84) contrast(1.02); }
+.era-map__locator { position: absolute; z-index: 4; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 3px solid #ffda77; border-radius: 50%; box-shadow: 0 0 0 9px rgba(255,218,119,.2), 0 0 26px rgba(255,218,119,.75); pointer-events: none; }
+.era-map__locator::after { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: #fff3bd; content: ""; transform: translate(-50%,-50%); }
+.era-map__locator.is-overview { opacity: 0; }
+.era-map__chapter-card { position: absolute; left: 18px; top: 18px; z-index: 5; display: grid; min-width: 190px; gap: 2px; padding: 11px 13px; border: 1px solid rgba(249,231,182,.58); border-radius: 11px; background: rgba(10,24,31,.88); box-shadow: 0 10px 24px rgba(0,0,0,.24); }
+.era-map__chapter-card span, .era-map__chapter-card small { color: #bfcfca; font-size: 11px; }
+.era-map__chapter-card strong { color: #fff1bd; font-size: 20px; }
+.era-map__attribution { position: absolute; right: 10px; bottom: 9px; z-index: 5; padding: 4px 7px; border-radius: 5px; background: rgba(5,13,18,.78); color: #edf0e8; font-size: 9px; }
+.era-map__route { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; background: #44545a; }
+.era-map__route button { display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-rows: auto auto; gap: 0 8px; align-items: center; min-height: 68px; padding: 10px 12px; border: 0; background: #152a33; color: #e8ece7; text-align: left; cursor: pointer; }
+.era-map__route button:hover, .era-map__route button:focus-visible { background: #23434c; }
+.era-map__route button.is-active { background: #6f5228; color: #fff2bd; }
+.era-map__route button > span { grid-row: 1 / 3; display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-weight: 900; }
+.era-map__route b { font-size: 13px; }.era-map__route small { color: #aebfbb; font-size: 10px; }
+.era-map__route .is-active small { color: #f1dca5; }
+.era-map__footer p { flex: 1 1 420px; margin: 0; color: #cbd5d1; font-size: 12px; }
+.era-map__enter { min-height: 44px; padding: 9px 15px; border: 1px solid #ead597; border-radius: 9px; background: #d7b55f; color: #17272c; font-weight: 850; cursor: pointer; }
+.era-map__enter[hidden] { display: none; }
+@media (max-width: 599px) {
+  .era-map__viewport { min-height: 360px; }
+  .era-map__route { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .era-map__chapter-card { left: 10px; top: 10px; min-width: 160px; }
+}
+@media (prefers-reduced-motion: reduce) { .era-map__image-layer { transition-duration: .01ms; } }

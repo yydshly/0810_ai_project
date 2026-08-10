@@ -142,6 +142,8 @@
 
   let toastTimer = null;
   let session = null;
+  let activeEraMapController = null;
+  let activeTownGameController = null;
 
   function randomUint32() {
     if (window.crypto && typeof window.crypto.getRandomValues === "function") {
@@ -531,29 +533,128 @@
     }
   }
 
+  function explorePlace(place, source) {
+    if (!place) {
+      return { firstView: false, viewedCount: session.placeExploration.viewedPlaceIds.length };
+    }
+
+    const firstView = !placeIsViewed(place.placeId);
+    session.placeExploration.activePlaceId = place.placeId;
+
+    if (firstView) {
+      session.placeExploration.viewedPlaceIds.push(place.placeId);
+      session.placeExploration.clueIds.push(place.clueId);
+      recordEvent("place_viewed", {
+        place_id: place.placeId,
+        source: source || "accessible_list",
+        layer: "D",
+        evidence_claim: false,
+        gate_effect: "none",
+        a_layer_effect: "none",
+        ruleset_effect: "none",
+      });
+      recordEvent("d_clue_collected", {
+        place_id: place.placeId,
+        clue_id: place.clueId,
+        source: source || "accessible_list",
+        layer: "D",
+        b_boundary_displayed: true,
+        evidence_claim: false,
+        gate_effect: "none",
+        a_layer_effect: "none",
+        ruleset_effect: "none",
+      });
+    }
+
+    updatePlaceExplorationUi(place);
+    showToast(
+      firstView
+        ? place.title + "：已收集 1 条 D 层抽象线索。"
+        : place.title + "：地点卡已重新展开。",
+    );
+    return {
+      firstView: firstView,
+      viewedCount: session.placeExploration.viewedPlaceIds.length,
+      clueCount: session.placeExploration.clueIds.length,
+    };
+  }
+
+  function destroyEntryVisuals() {
+    if (activeEraMapController && typeof activeEraMapController.destroy === "function") {
+      activeEraMapController.destroy();
+    }
+    if (activeTownGameController && typeof activeTownGameController.destroy === "function") {
+      activeTownGameController.destroy();
+    }
+    activeEraMapController = null;
+    activeTownGameController = null;
+  }
+
+  function showTownGame() {
+    const section = screen.querySelector("#town-game-section");
+    const root = screen.querySelector("#town-game-root");
+    if (!section || !root) {
+      return;
+    }
+    section.hidden = false;
+    section.setAttribute("data-revealed", "true");
+
+    if (!activeTownGameController && window.ShanheTownGame) {
+      activeTownGameController = window.ShanheTownGame.mount(root, {
+        onExplore: function (placeId) {
+          const place = PLACE_TABLEAU.find(function (item) {
+            return item.placeId === placeId;
+          });
+          return explorePlace(place, "town_game_proximity");
+        },
+      });
+    }
+  }
+
+  function mountEntryVisuals() {
+    const mapRoot = screen.querySelector("#era-map-root");
+    if (mapRoot && window.ShanheEraMap) {
+      activeEraMapController = window.ShanheEraMap.mount(mapRoot, {
+        onReadyToEnter: function () {
+          showTownGame();
+          const section = screen.querySelector("#town-game-section");
+          if (section) {
+            section.scrollIntoView({ block: "start", behavior: "smooth" });
+          }
+        },
+      });
+    }
+  }
+
   function renderP00() {
     return (
       stepHeader(
         "P00",
         "地点入口",
         "字在轮上",
-        "章节 E：书坊与水路 · 地点视觉沙盘（叙事层）",
+        "章节 E：元代地图 · 旌德地点 · 木活字互动切片",
         true,
       ) +
       '<div class="hero-status">' +
       '<span class="gate-badge">G3-P 测试中</span>' +
       '<span class="layer-tag layer-d">D｜AI 生成叙事背景·非史实复原</span>' +
       "</div>" +
-      '<p class="hero-copy">现代档案界面只是一层轻框架；主体是一张可检查的地点地图与小镇横截面。你不是王祯，也不替历史人物作证。</p>' +
-      '<p class="hero-art-note"><strong>D 层视觉解释：</strong>背景为 AI 生成艺术图；图中器物、似字纹理和空间不是史实证据。</p>' +
-      '<section class="place-tableau" aria-label="章节地点视觉沙盘">' +
-      '<div class="place-tableau__caption"><span class="layer-tag layer-d">D</span><strong>地点视觉沙盘</strong><span>叙事解释层 · 非 1298 年现场复原</span></div>' +
-      '<div class="place-tableau__map" aria-label="书坊、水路、道路、田地、市集、水埠与宅院的叙事层位置关系">' +
-      '<span class="terrain terrain-one"></span><span class="terrain terrain-two"></span>' +
-      '<span class="waterway"></span><span class="road road-one"></span><span class="road road-two"></span>' +
+      '<p class="hero-copy">先从元代行政区划参考图定位章节时代与地点，再进入可操控的地点切片。你不是王祯，也不替历史人物作证。</p>' +
+      '<section class="era-entry" aria-labelledby="era-entry-title">' +
+      '<div class="era-entry__heading"><div><span class="eyebrow">朝代地图入口</span><h2 id="era-entry-title">元代 · 1298 年章节定位</h2></div>' +
+      '<div class="era-entry__labels"><span class="layer-tag layer-b">B｜开放历史地图参考</span><span class="layer-tag layer-d">D｜章节导航叠层·非历史坐标</span></div></div>' +
+      '<div id="era-map-root" class="era-map-mount"><p>正在装载本地元代地图资源……</p></div>' +
+      '<p class="era-entry__boundary"><strong>边界：</strong>底图是 1294 年元代行政区划的现代开放绘图，用于 1298 年章节时代背景；“江浙行省—宁国路—旌德县”聚焦标记为章节导航近似位置，不等于 1298 年精确疆界或地方测绘。</p>' +
+      '<button class="button button-secondary" type="button" data-action="enter-town">跳过镜头引导，直接进入地点切片</button>' +
+      '</section>' +
+      '<section class="town-game-section" id="town-game-section" hidden aria-labelledby="town-game-title">' +
+      '<div class="town-game-section__heading"><div><span class="eyebrow">可玩地点切片</span><h2 id="town-game-title">旌德 · 书坊与水路</h2></div>' +
+      '<span class="layer-tag layer-d">D｜游戏化地点·非 1298 现场复原</span></div>' +
+      '<p>用方向键或 WASD 移动；靠近地点后按 E / 空格查看。角色、地形与建筑是获许可游戏资源及抽象构图，不是元代实景复原。</p>' +
+      '<div id="town-game-root" class="town-game-mount"><p>正在装载本地游戏地点……</p></div>' +
+      '<details class="accessible-place-list"><summary>键盘或无 Canvas 的地点列表</summary><div class="accessible-place-list__grid">' +
       PLACE_TABLEAU.map(placeNode).join("") +
-      '<span class="map-label map-label--field">田地</span><span class="map-label map-label--ridge">山脊</span>' +
-      '</div>' +
+      '</div></details>' +
       '<div class="place-inspector" id="place-inspector">' +
       activePlaceCardMarkup(
         PLACE_TABLEAU.find(function (place) {
@@ -562,7 +663,7 @@
       ) +
       "</div>" +
       placeExplorationMarkup() +
-      '<p class="place-tableau__hint">点击地点查看叙事层地点卡；位置关系用于理解生产、流通与生活，不是精确历史地图。</p>' +
+      '<p class="place-tableau__hint">地图与地点切片服务于章节定位和互动，不新增史实，也不改变后续输入与规则。</p>' +
       '</section>' +
       '<div class="action-row">' +
       actionButton(placeStartLabel(), "start", "primary") +
@@ -1017,6 +1118,7 @@
       return;
     }
 
+    destroyEntryVisuals();
     const stepId = STEP_META[session.step].id;
     screen.dataset.step = stepId;
     markDisclaimer(stepId);
@@ -1025,6 +1127,9 @@
     simulationNotice.hidden = session.step < 3;
     screen.innerHTML = RENDERERS[session.step]();
     bindStepActions();
+    if (session.step === 0) {
+      mountEntryVisuals();
+    }
 
     requestAnimationFrame(function () {
       const heading = screen.querySelector("h1, h2");
@@ -1078,41 +1183,21 @@
       const node = screen.querySelector('[data-action="' + action + '"]');
       if (node) {
         node.addEventListener("click", function () {
-          const firstView = !placeIsViewed(place.placeId);
-          session.placeExploration.activePlaceId = place.placeId;
-
-          if (firstView) {
-            session.placeExploration.viewedPlaceIds.push(place.placeId);
-            session.placeExploration.clueIds.push(place.clueId);
-            recordEvent("place_viewed", {
-              place_id: place.placeId,
-              layer: "D",
-              evidence_claim: false,
-              gate_effect: "none",
-              a_layer_effect: "none",
-              ruleset_effect: "none",
-            });
-            recordEvent("d_clue_collected", {
-              place_id: place.placeId,
-              clue_id: place.clueId,
-              layer: "D",
-              b_boundary_displayed: true,
-              evidence_claim: false,
-              gate_effect: "none",
-              a_layer_effect: "none",
-              ruleset_effect: "none",
-            });
-          }
-
-          updatePlaceExplorationUi(place);
-          showToast(
-            firstView
-              ? place.title + "：已收集 1 条 D 层抽象线索。"
-              : place.title + "：地点卡已重新展开。",
-          );
+          explorePlace(place, "accessible_list");
         });
       }
     });
+
+    const enterTown = screen.querySelector('[data-action="enter-town"]');
+    if (enterTown) {
+      enterTown.addEventListener("click", function () {
+        showTownGame();
+        const section = screen.querySelector("#town-game-section");
+        if (section) {
+          section.scrollIntoView({ block: "start", behavior: "smooth" });
+        }
+      });
+    }
 
     const start = screen.querySelector('[data-action="start"]');
     if (start) {
@@ -1380,6 +1465,8 @@
         "../../docs/governance/historical-interaction-truth-model-v0.1-cn.md",
         "../../docs/research/chapter-e-wang-zhen-evidence-contract-v0.1-cn.md",
         "assets/PROVENANCE.md",
+        "assets/maps/PROVENANCE.md",
+        "assets/game/PROVENANCE.md",
       ],
       visual_assets: [
         {
@@ -1391,7 +1478,45 @@
           historical_reconstruction: false,
           sha256: "e5ae5fc1e01b68ea4500457cc191e0961b5a845ab4fce096ba52c86be35f6dfe",
         },
+        {
+          asset_id: "WZ-MAP-YUAN-1294-01",
+          path: "assets/maps/yuan-1294-administrative-map.svg",
+          layer: "B_reference_with_D_navigation_overlay",
+          license: "CC BY 4.0",
+          historical_evidence: "secondary_visual_reference",
+          historical_reconstruction: false,
+          sha256: "ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3",
+        },
+        {
+          asset_id: "WZ-GAME-TINY-TOWN-01",
+          path: "assets/game/tiny-town-1.1/tilemap_packed.png",
+          layer: "D",
+          license: "CC0 1.0",
+          historical_evidence: false,
+          historical_reconstruction: false,
+          sha256: "3a54d99ecde790d4fdea207a3644cf130fc56fa838f1beb1507c185a95b8e902",
+        },
+        {
+          asset_id: "WZ-GAME-CHARACTERS-01",
+          path: "assets/game/roguelike-characters-2.0/roguelikeChar_transparent.png",
+          layer: "D",
+          license: "CC0 1.0",
+          historical_evidence: false,
+          historical_reconstruction: false,
+          sha256: "771d51ca84b2c5b412027ba80c6a6b8a98bb5a983b2c58ac4f0ccf08ae4d10f2",
+        },
       ],
+      era_map: {
+        map_id: "WZ-MAP-YUAN-1294-01",
+        reference_year: 1294,
+        chapter_year: 1298,
+        route_labels: ["元代天下", "江浙行省", "宁国路", "旌德县"],
+        navigation_layer: "D",
+        exact_historical_coordinates: false,
+        alters_fixed_history: false,
+        alters_scenario_input: false,
+        alters_ruleset: false,
+      },
       place_exploration: {
         exploration_version: "WZ-PLACE-0.1",
         layer: "D",

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-08-10",
+  "assets": [
+    {
+      "asset_id": "WZ-MAP-YUAN-1294-01",
+      "path": "yuan-1294-administrative-map.svg",
+      "title": "China, administrative divisions - en - colored (1294)",
+      "author": "DannamEmpire",
+      "created_at": "2025-04-15",
+      "source_page": "https://commons.wikimedia.org/wiki/File:China,_administrative_divisions_-_en_-_colored_(1294).svg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_redistribution": true,
+      "modification": true,
+      "bytes": 1120146,
+      "sha256": "ae8f141774024bdc2f4319f2dc11a8fc7ec4309b2cec30a17828a02f335b77c3",
+      "runtime_change": "none; chapter navigation markers are separate HTML overlays",
+      "truth_layer": "B reference map with D navigation overlay",
+      "historical_evidence": "secondary visual reference, not an exact 1298 survey",
+      "external_master_path": "F:\\codex_resources\\shanhe-zhi\\maps\\yuan-1294\\china-administrative-divisions-1294.svg"
+    }
+  ]
+}

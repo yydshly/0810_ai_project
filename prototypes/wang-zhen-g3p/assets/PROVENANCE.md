@@ -15,4 +15,4 @@
 - 已知风险：画面包含艺术化器物、纸张及不可释读的似字纹理，不能被放大释读、描摹或用于证明木活字、县志、工艺形制与历史空间。
 - 复建边界：当前记录没有生成提示词、模型版本与 seed，不能声称可复建同一图像；后续裁切、调色或替换必须创建新版本并计算新哈希。
 
-本目录不包含外部下载资源，也不要求联网。
+本文件记录的背景图本身不依赖外部下载资源，也不要求联网。V0.3 新增的元代参考图见 [`maps/PROVENANCE.md`](maps/PROVENANCE.md) 与 [`maps/asset-manifest.json`](maps/asset-manifest.json)；Kenney CC0 游戏运行时图集见 [`game/PROVENANCE.md`](game/PROVENANCE.md) 与 [`game/asset-manifest.json`](game/asset-manifest.json)。

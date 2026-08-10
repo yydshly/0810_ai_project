@@ -456,6 +456,103 @@ a:hover {
   color: #efc986;
 }
 
+.era-entry,
+.town-game-section {
+  margin: 28px 0 6px;
+  overflow: hidden;
+  border: 1px solid #3f5360;
+  border-radius: 18px;
+  background: #10252d;
+  box-shadow: 0 22px 44px rgba(16, 32, 40, 0.2);
+  color: #eef1e9;
+}
+
+.era-entry__heading,
+.town-game-section__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 16px 18px;
+  background: #0a1920;
+}
+
+.era-entry__heading h2,
+.town-game-section__heading h2 {
+  margin: 2px 0 0;
+  color: #fff6da;
+  font-size: clamp(20px, 3vw, 28px);
+}
+
+.era-entry__labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.era-map-mount,
+.town-game-mount {
+  min-height: 360px;
+  background: #172b33;
+}
+
+.era-map-mount > p,
+.town-game-mount > p {
+  margin: 0;
+  padding: 32px 20px;
+  color: #c8d3d0;
+}
+
+.era-entry__boundary,
+.town-game-section > p {
+  margin: 0;
+  padding: 12px 18px;
+  border-top: 1px solid rgba(220, 236, 225, 0.18);
+  color: #d6dfd8;
+  font-size: 13px;
+}
+
+.era-entry > .button {
+  margin: 0 18px 18px;
+}
+
+.town-game-section[hidden] {
+  display: none;
+}
+
+.accessible-place-list {
+  border-top: 1px solid rgba(220, 236, 225, 0.18);
+  background: #0c2028;
+}
+
+.accessible-place-list summary {
+  padding: 12px 16px;
+  color: #d6dfd8;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.accessible-place-list__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+.accessible-place-list .place-node {
+  position: static;
+  min-width: 0;
+  width: 100%;
+  transform: none;
+}
+
+.accessible-place-list .place-node:hover,
+.accessible-place-list .place-node:focus-visible {
+  transform: translateY(-2px);
+}
+
 .place-tableau {
   margin: 28px 0 6px;
   overflow: hidden;
@@ -1250,6 +1347,10 @@ a:hover {
   .simulation-notice {
     top: 84px;
   }
+
+  .accessible-place-list__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 599px) {
@@ -1315,6 +1416,15 @@ a:hover {
 
   .place-tableau__map {
     min-height: 400px;
+  }
+
+  .era-map-mount,
+  .town-game-mount {
+    min-height: 260px;
+  }
+
+  .accessible-place-list__grid {
+    grid-template-columns: 1fr;
   }
 
   .place-node {
