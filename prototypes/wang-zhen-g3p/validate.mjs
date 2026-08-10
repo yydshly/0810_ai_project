@@ -136,6 +136,12 @@ for (const field of [
   "understanding_check",
   "pending_external_tests",
   "visual_assets",
+  "place_exploration",
+  "exploration_version",
+  "constraint_refs",
+  "alters_fixed_history",
+  "alters_scenario_input",
+  "alters_ruleset",
 ]) {
   assert.ok(source.app.includes(field), `匿名记录缺少字段：${field}`);
 }
@@ -147,7 +153,62 @@ assert.match(source.html, /<script src="model\.js" defer><\/script>/);
 assert.match(source.html, /<script src="app\.js" defer><\/script>/);
 assert.match(source.css, /screen\[data-step="P00"\]/);
 assert.match(source.css, /wz-d-archive-workbench-hero-v01\.png/);
-assert.match(source.app, /place-node--homes/);
+assert.match(source.app, /const PLACE_TABLEAU = \[/);
+assert.match(source.app, /PLACE_TABLEAU\.map\(placeNode\)/);
+assert.match(source.app, /Object\.keys\(PLACE_BY_ACTION\)/);
+const configuredPlaceIds = Array.from(
+  source.app.matchAll(/placeId: "(WZ-D-PLACE-\d{2})"/g),
+  (match) => match[1],
+);
+const configuredClueIds = Array.from(
+  source.app.matchAll(/clueId: "(WZ-D-CLUE-\d{2})"/g),
+  (match) => match[1],
+);
+assert.deepEqual(configuredPlaceIds, ["WZ-D-PLACE-01", "WZ-D-PLACE-02", "WZ-D-PLACE-03", "WZ-D-PLACE-04"]);
+assert.deepEqual(configuredClueIds, ["WZ-D-CLUE-01", "WZ-D-CLUE-02", "WZ-D-CLUE-03", "WZ-D-CLUE-04"]);
+assert.equal(new Set(configuredPlaceIds).size, 4, "地点 ID 必须唯一");
+assert.equal(new Set(configuredClueIds).size, 4, "线索 ID 必须唯一");
+for (let index = 1; index <= 4; index += 1) {
+  const suffix = String(index).padStart(2, "0");
+  assert.ok(source.app.includes(`WZ-D-PLACE-${suffix}`), `缺少地点 ID：WZ-D-PLACE-${suffix}`);
+  assert.ok(source.app.includes(`WZ-D-CLUE-${suffix}`), `缺少线索 ID：WZ-D-CLUE-${suffix}`);
+}
+for (const mapClass of ["workshop", "market", "wharf", "homes"]) {
+  assert.ok(source.app.includes(`mapClass: "${mapClass}"`), `地点清单缺少 mapClass：${mapClass}`);
+  assert.match(source.css, new RegExp(`\\.place-node--${mapClass}\\b`));
+}
+assert.match(source.app, /constraintRefs: \["WZ-B01", "WZ-B04"\]/);
+assert.match(source.app, /constraintRefs: \["WZ-B05"\]/);
+assert.match(source.app, /constraintRefs: \["WZ-B01"\]/);
+for (const marker of [
+  'layer: "D"',
+  'boundary_layer: "B"',
+  'evidence_claim: false',
+  'gate_effect: "none"',
+  'a_layer_effect: "none"',
+  'ruleset_effect: "none"',
+]) {
+  assert.ok(source.app.includes(marker), `地点探索缺少边界字段：${marker}`);
+}
+assert.ok(!source.model.includes("WZ-D-PLACE-"), "地点探索不得进入规则模型");
+assert.ok(!source.model.includes("WZ-D-CLUE-"), "抽象线索不得进入规则模型");
+assert.ok(!source.app.includes('recordEvent("place_reopened"'), "重复打开地点不得扩大匿名事件记录");
+const explorationHandler = source.app.slice(
+  source.app.indexOf("Object.keys(PLACE_BY_ACTION)"),
+  source.app.indexOf("const start =", source.app.indexOf("Object.keys(PLACE_BY_ACTION)")),
+);
+for (const forbiddenMutation of [
+  "session.states",
+  "session.ruleTrace",
+  "session.inputId",
+  "session.choiceC01",
+  "session.choiceC02",
+  "model.applyC01",
+  "model.applyC02",
+  "model.closeRemainingStep",
+]) {
+  assert.ok(!explorationHandler.includes(forbiddenMutation), `地点探索不得修改规则态：${forbiddenMutation}`);
+}
 assert.ok(!source.app.includes('place-tableau__map" aria-hidden="true"'), "地点按钮不得放在 aria-hidden 容器中");
 assert.ok(!/animationend|transitionend/.test(source.app), "业务结算不得依赖动画结束事件");
 assert.match(source.css, /prefers-reduced-motion:\s*reduce/);
@@ -196,4 +257,5 @@ console.log("必测路径：P-A、P-B 通过");
 console.log("固定史实：A 快照 SHA-256 通过");
 console.log("静态边界：P00–P10、四层标签、匿名记录与相对资源通过");
 console.log("视觉资产：V0.2 D 层背景、地点沙盘、来源记录与哈希通过");
+console.log("地点探索：4/4 地点与抽象线索、B 边界及规则隔离通过");
 console.log("网络/依赖：未发现外链、网络 API、持久化存储或模块依赖");

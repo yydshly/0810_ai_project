@@ -83,6 +83,63 @@
     },
   ];
 
+  const PLACE_TABLEAU = [
+    {
+      placeId: "WZ-D-PLACE-01",
+      clueId: "WZ-D-CLUE-01",
+      action: "place-workshop",
+      mapClass: "workshop",
+      title: "书坊",
+      subtitle: "木活字流程锚点",
+      description: "把木活字的整理、试排与复核放在同一张流程关系图里。",
+      clue: "流程关系：把“整理—试排—复核”并置，帮助观察协作环节。",
+      constraintRefs: ["WZ-B01", "WZ-B04"],
+      boundary: "B 锚点 WZ-B01 / WZ-B04；只约束角色权限与刷印前程序，不证明真实书坊布局。",
+    },
+    {
+      placeId: "WZ-D-PLACE-02",
+      clueId: "WZ-D-CLUE-02",
+      action: "place-market",
+      mapClass: "market",
+      title: "市集",
+      subtitle: "纸墨与人流",
+      description: "用一处汇合点提醒玩家：生产还受到纸墨、劳力与需求关系影响。",
+      clue: "供给关系：用纸墨、劳力与需求的汇合提示资源约束。",
+      constraintRefs: ["WZ-B05"],
+      boundary: "现有材料不给出成本、库存或交易现场（WZ-B05）；这里不是历史市集证据。",
+    },
+    {
+      placeId: "WZ-D-PLACE-03",
+      clueId: "WZ-D-CLUE-03",
+      action: "place-wharf",
+      mapClass: "wharf",
+      title: "水埠",
+      subtitle: "材料来路",
+      description: "用无比例水路把聚落与生产相连，只表达“材料需要抵达”这一叙事关系。",
+      clue: "流通关系：用一条“材料来路”连接聚落与生产。",
+      constraintRefs: ["WZ-B05"],
+      boundary: "WZ-B05 不提供运输数量；本证据包也没有路线、舟次或距离，所以水路只保留为 D 层构图。",
+    },
+    {
+      placeId: "WZ-D-PLACE-04",
+      clueId: "WZ-D-CLUE-04",
+      action: "place-homes",
+      mapClass: "homes",
+      title: "宅院",
+      subtitle: "生活界面",
+      description: "用匿名生活模块提示生产依赖人的时间，但不补写任何居民。",
+      clue: "生活关系：把日常生活与生产并置，提示工艺依赖人的时间。",
+      constraintRefs: ["WZ-B01"],
+      boundary: "B 锚点 WZ-B01；无具名居民、真实地址、家庭故事或建筑复原。",
+    },
+  ];
+
+  const PLACE_BY_ACTION = Object.fromEntries(
+    PLACE_TABLEAU.map(function (place) {
+      return [place.action, place];
+    }),
+  );
+
   let toastTimer = null;
   let session = null;
 
@@ -118,6 +175,11 @@
       inputRevealed: false,
       disclaimerAcknowledged: false,
       disclaimerRenderEvents: [],
+      placeExploration: {
+        viewedPlaceIds: [],
+        clueIds: [],
+        activePlaceId: null,
+      },
       choiceC01: null,
       choiceC02: null,
       closureDone: false,
@@ -334,6 +396,141 @@
     }
   }
 
+  function placeIsViewed(placeId) {
+    return session.placeExploration.viewedPlaceIds.includes(placeId);
+  }
+
+  function placeNode(place) {
+    const viewed = placeIsViewed(place.placeId);
+    const selected = session.placeExploration.activePlaceId === place.placeId;
+    return (
+      '<button class="place-node place-node--' +
+      escapeHtml(place.mapClass) +
+      (viewed ? " is-visited" : "") +
+      (selected ? " is-selected" : "") +
+      '" type="button" data-action="' +
+      escapeHtml(place.action) +
+      '" data-place-id="' +
+      escapeHtml(place.placeId) +
+      '" aria-controls="place-inspector place-exploration-status' +
+      '" aria-pressed="' +
+      (selected ? "true" : "false") +
+      '"><b>' +
+      escapeHtml(place.title) +
+      "</b><small>" +
+      escapeHtml(place.subtitle) +
+      '</small><span class="place-node__status">' +
+      (viewed ? "已查看" : "查看地点") +
+      "</span></button>"
+    );
+  }
+
+  function activePlaceCardMarkup(place) {
+    if (!place) {
+      return (
+        '<span class="layer-tag layer-d">D</span>' +
+        '<div class="place-inspector__body"><strong>从地图选择一个地点</strong>' +
+        "<p>每个地点会给出一条抽象关系线索，并同时显示它不能证明什么。</p>" +
+        '<div class="place-inspector__boundary"><span class="layer-tag layer-b">B</span>' +
+        "<p>地点探索不是史实证据；不查看也不会阻断后续材料与推演。</p></div></div>"
+      );
+    }
+
+    return (
+      '<span class="layer-tag layer-d">D</span>' +
+      '<div class="place-inspector__body"><div class="place-inspector__title">' +
+      "<strong>" +
+      escapeHtml(place.title) +
+      " · 叙事地点卡</strong>" +
+      '<span class="place-inspector__place-id">' +
+      escapeHtml(place.placeId) +
+      "</span></div><p>" +
+      escapeHtml(place.description) +
+      "</p>" +
+      '<div class="place-clue"><span class="layer-tag layer-d">D</span><div><strong>抽象关系线索 · ' +
+      escapeHtml(place.clueId) +
+      "</strong><p>" +
+      escapeHtml(place.clue) +
+      "</p></div></div>" +
+      '<div class="place-inspector__boundary"><span class="layer-tag layer-b">B</span><div><strong>史实约束边界</strong><p>' +
+      escapeHtml(place.boundary) +
+      "</p></div></div>" +
+      "<small>非 1298 年现场复原，也不是新增历史证据。</small></div>"
+    );
+  }
+
+  function placeExplorationMarkup() {
+    const viewed = session.placeExploration.viewedPlaceIds;
+    const clues = session.placeExploration.clueIds;
+    const clueItems = PLACE_TABLEAU.filter(function (place) {
+      return clues.includes(place.clueId);
+    })
+      .map(function (place) {
+        return (
+          '<li><span class="clue-chip"><span class="layer-tag layer-d">D</span><span><strong>' +
+          escapeHtml(place.title) +
+          "</strong><small>" +
+          escapeHtml(place.clueId) +
+          "</small></span></span></li>"
+        );
+      })
+      .join("");
+
+    return (
+      '<section class="place-exploration-status" id="place-exploration-status" aria-label="地点探索进度">' +
+      '<div class="place-exploration-status__head"><div><span class="eyebrow">本次地点探索</span><h3>已查看 ' +
+      viewed.length +
+      " / " +
+      PLACE_TABLEAU.length +
+      " 个地点</h3></div>" +
+      '<span class="clue-count">D 层线索 ' +
+      clues.length +
+      " / " +
+      PLACE_TABLEAU.length +
+      "</span></div>" +
+      (clueItems
+        ? '<ul class="clue-ledger" aria-label="已收集抽象线索">' + clueItems + "</ul>"
+        : '<p class="place-exploration-empty">尚未收集抽象线索；可以直接继续，也可以先查看任意地点。</p>') +
+      '<p class="place-exploration-boundary"><span class="layer-tag layer-d">D</span>线索只帮助理解地点关系。' +
+      '<span class="layer-tag layer-b">B</span>查看数量不解锁内容，不改变 A 层史实、锁定输入或规则结算。</p>' +
+      "</section>"
+    );
+  }
+
+  function placeStartLabel() {
+    return "开始查看材料";
+  }
+
+  function updatePlaceExplorationUi(place) {
+    const inspector = screen.querySelector("#place-inspector");
+    if (inspector) {
+      inspector.innerHTML = activePlaceCardMarkup(place);
+    }
+
+    const status = screen.querySelector("#place-exploration-status");
+    if (status) {
+      status.outerHTML = placeExplorationMarkup();
+    }
+
+    screen.querySelectorAll(".place-node").forEach(function (node) {
+      const nodePlaceId = node.getAttribute("data-place-id");
+      const viewed = placeIsViewed(nodePlaceId);
+      const active = nodePlaceId === place.placeId;
+      node.classList.toggle("is-visited", viewed);
+      node.classList.toggle("is-selected", active);
+      node.setAttribute("aria-pressed", active ? "true" : "false");
+      const state = node.querySelector(".place-node__status");
+      if (state) {
+        state.textContent = viewed ? "已查看" : "查看地点";
+      }
+    });
+
+    const start = screen.querySelector('[data-action="start"]');
+    if (start) {
+      start.textContent = placeStartLabel();
+    }
+  }
+
   function renderP00() {
     return (
       stepHeader(
@@ -354,17 +551,22 @@
       '<div class="place-tableau__map" aria-label="书坊、水路、道路、田地、市集、水埠与宅院的叙事层位置关系">' +
       '<span class="terrain terrain-one"></span><span class="terrain terrain-two"></span>' +
       '<span class="waterway"></span><span class="road road-one"></span><span class="road road-two"></span>' +
-      '<button class="place-node place-node--workshop" type="button" data-action="place-workshop" aria-pressed="false"><b>书坊</b><small>木活字流程锚点</small></button>' +
-      '<button class="place-node place-node--market" type="button" data-action="place-market" aria-pressed="false"><b>市集</b><small>纸墨与人流</small></button>' +
-      '<button class="place-node place-node--wharf" type="button" data-action="place-wharf" aria-pressed="false"><b>水埠</b><small>材料来路</small></button>' +
-      '<button class="place-node place-node--homes" type="button" data-action="place-homes" aria-pressed="false"><b>宅院</b><small>生活界面</small></button>' +
+      PLACE_TABLEAU.map(placeNode).join("") +
       '<span class="map-label map-label--field">田地</span><span class="map-label map-label--ridge">山脊</span>' +
       '</div>' +
-      '<div class="place-inspector" id="place-inspector" aria-live="polite"><span class="layer-tag layer-d">D</span><div><strong>从地图选择一个地点</strong><p>用地点关系理解工艺为什么不只发生在一间屋子里。</p></div></div>' +
+      '<div class="place-inspector" id="place-inspector">' +
+      activePlaceCardMarkup(
+        PLACE_TABLEAU.find(function (place) {
+          return place.placeId === session.placeExploration.activePlaceId;
+        }),
+      ) +
+      "</div>" +
+      placeExplorationMarkup() +
       '<p class="place-tableau__hint">点击地点查看叙事层地点卡；位置关系用于理解生产、流通与生活，不是精确历史地图。</p>' +
       '</section>' +
       '<div class="action-row">' +
-      actionButton("先看材料怎么说", "start", "primary") +
+      actionButton(placeStartLabel(), "start", "primary") +
+      '<span class="place-start-note">地点探索不设门槛；查看 0–4 个地点都进入相同的史实与推演流程。</span>' +
       "</div>" +
       aiBoundary("无；使用固定模板。", "改写身份、把页面称为历史现场或声称门禁已经通过。")
     );
@@ -871,26 +1073,43 @@
   function bindStepActions() {
     bindCommonActions();
 
-    [
-      ["place-workshop", "书坊", "木活字在此被整理、试排与复核。它把工艺问题放入本章的生产现场。"],
-      ["place-market", "市集", "纸墨、劳力与需求在此汇集。选择的代价会通过这种关系被玩家理解。"],
-      ["place-wharf", "水埠", "材料与信息通过水路进入聚落；它提示生产并非孤立发生。"],
-      ["place-homes", "宅院", "生活与生产在此相邻；这是匿名叙事模块，没有具名居民、建筑样式或真实地址。"],
-    ].forEach(function (entry) {
-      const place = screen.querySelector('[data-action="' + entry[0] + '"]');
-      if (place) {
-        place.addEventListener("click", function () {
-          recordEvent("place_tableau_opened", { place_id: entry[0], layer: "D" });
-          const inspector = screen.querySelector("#place-inspector");
-          if (inspector) {
-            inspector.innerHTML = '<span class="layer-tag layer-d">D</span><div><strong>' + escapeHtml(entry[1]) + '</strong><p>' + escapeHtml(entry[2]) + '</p><small>地点关系为叙事视觉解释，不是历史现场复原。</small></div>';
+    Object.keys(PLACE_BY_ACTION).forEach(function (action) {
+      const place = PLACE_BY_ACTION[action];
+      const node = screen.querySelector('[data-action="' + action + '"]');
+      if (node) {
+        node.addEventListener("click", function () {
+          const firstView = !placeIsViewed(place.placeId);
+          session.placeExploration.activePlaceId = place.placeId;
+
+          if (firstView) {
+            session.placeExploration.viewedPlaceIds.push(place.placeId);
+            session.placeExploration.clueIds.push(place.clueId);
+            recordEvent("place_viewed", {
+              place_id: place.placeId,
+              layer: "D",
+              evidence_claim: false,
+              gate_effect: "none",
+              a_layer_effect: "none",
+              ruleset_effect: "none",
+            });
+            recordEvent("d_clue_collected", {
+              place_id: place.placeId,
+              clue_id: place.clueId,
+              layer: "D",
+              b_boundary_displayed: true,
+              evidence_claim: false,
+              gate_effect: "none",
+              a_layer_effect: "none",
+              ruleset_effect: "none",
+            });
           }
-          screen.querySelectorAll(".place-node").forEach(function (node) {
-            const active = node === place;
-            node.classList.toggle("is-selected", active);
-            node.setAttribute("aria-pressed", active ? "true" : "false");
-          });
-          showToast(entry[1] + " 已在地点沙盘中展开。");
+
+          updatePlaceExplorationUi(place);
+          showToast(
+            firstView
+              ? place.title + "：已收集 1 条 D 层抽象线索。"
+              : place.title + "：地点卡已重新展开。",
+          );
         });
       }
     });
@@ -900,7 +1119,11 @@
       start.addEventListener("click", function () {
         if (session.startedAtPerformance === null) {
           session.startedAtPerformance = performance.now();
-          recordEvent("session_started");
+          recordEvent("session_started", {
+            viewed_place_count: session.placeExploration.viewedPlaceIds.length,
+            d_clue_count: session.placeExploration.clueIds.length,
+            place_exploration_gate_effect: "none",
+          });
         }
         setStep(1);
       });
@@ -1169,6 +1392,25 @@
           sha256: "e5ae5fc1e01b68ea4500457cc191e0961b5a845ab4fce096ba52c86be35f6dfe",
         },
       ],
+      place_exploration: {
+        exploration_version: "WZ-PLACE-0.1",
+        layer: "D",
+        boundary_layer: "B",
+        viewed_place_ids: session.placeExploration.viewedPlaceIds.slice(),
+        clue_ids: session.placeExploration.clueIds.slice(),
+        constraint_refs: Object.fromEntries(
+          PLACE_TABLEAU.filter(function (place) {
+            return session.placeExploration.viewedPlaceIds.includes(place.placeId);
+          }).map(function (place) {
+            return [place.placeId, place.constraintRefs.slice()];
+          }),
+        ),
+        evidence_claim: false,
+        gate_effect: "none",
+        alters_fixed_history: false,
+        alters_scenario_input: false,
+        alters_ruleset: false,
+      },
       scenario_input_id: session.inputId,
       input_assignment_rule: "odd_sequence_INPUT-01_even_sequence_INPUT-02",
       input_locked_before_choice: true,
